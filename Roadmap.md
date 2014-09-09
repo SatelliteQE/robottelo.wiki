@@ -8,7 +8,7 @@
 <tr><td>10/13/2014</td><td>0%</td><td>End to End smoke tests</td><td>Og</td><td>Add manifest and client registration, content consumption to smoke tests (all layers: API/CLI/UI)</td></tr>
 <tr><td>12/1/2014</td><td>0%</td><td>300 new automated tests</td><td>Og</td><td>Add 300 new automated tests (all layers: API/CLI/UI)</td></tr>
 <tr><td>TBD</td><td>0%</td><td>Capsules</td><td>TBD</td><td>TBD</td></tr>
-<tr><td>TBD</td><td>0%</td><td>ISO installer</td><td>TBD</td><td>TBD</td></tr>
+<tr><td>Elyezer</td><td>0%</td><td>ISO installer</td><td>TBD</td><td>TBD</td></tr>
 <tr><td>TBD</td><td>0%</td><td>SAM 2.0</td><td>TBD</td><td>TBD</td></tr>
 <tr><td>Elyezer</td><td>0%</td><td>Switch SSHCommand class for Fabric</td><td>TBD</td><td>TBD</td></tr>
 <tr><td>TBD</td><td>0%</td><td>Katello Disconnected</td><td>TBD</td><td>TBD</td></tr>
