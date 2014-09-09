@@ -1,6 +1,6 @@
 <table>
 <tr><th>Date</th><th>Status</th><th>Task</th><th>Lead</th><th>Description</th><tr>
-<tr><td>9/22/2014</td><td>0%</td><td>Pythonic client provisioning</td><td>Elyezer</td><td>Enables the creation/manageability of clients for subscription and content consumption tests using python.</td></tr>
+<tr><td>9/22/2014</td><td>[DONE](https://github.com/omaciel/robottelo/pull/1322)</td><td>Pythonic client provisioning</td><td>Elyezer</td><td>Enables the creation/manageability of clients for subscription and content consumption tests using python.</td></tr>
 <tr><td>9/22/2014</td><td>0%<td>Green Builds</td><td>Elyezer</td><td>Green builds for all Jenkins jobs for Smoke/API/CLI/UI. Failures should be regressions or real issues.</td></tr>
 <tr><td>9/29/2014</td><td>0%</td><td>Update API tests</td><td>Jeremy</td><td>Update existing v1 API tests to use the new v2 layer.</td></tr>
 <tr><td>9/29/2014</td><td>0%</td><td>Update UI tests</td><td>Sachin</td><td>Update existing UI tests to use v2 API code to build dependencies where possible.</td></tr>
