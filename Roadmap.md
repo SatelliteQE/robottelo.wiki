@@ -9,7 +9,7 @@
 <tr><td>12/1/2014</td><td>0%</td><td>300 new automated tests</td><td>Og</td><td>Add 300 new automated tests (all layers: API/CLI/UI)</td></tr>
 <tr><td>TBD</td><td>0%</td><td>Capsules</td><td>TBD</td><td>TBD</td></tr>
 <tr><td>TBD</td><td>0%</td><td>ISO installer</td><td>Elyezer</td><td>Add support to automation so that we can trigger the installation of Satellite using ISO installer and trigger tests</td></tr>
-<tr><td>TBD</td><td>0%</td><td>SAM 2.0</td><td>sthirugn</td><td>TBD</td></tr>
+<tr><td>TBD</td><td>In Progress</td><td>SAM 2.0</td><td>sthirugn</td><td>TBD</td></tr>
 <tr><td>TBD</td><td>0%</td><td>Switch SSHCommand class for Fabric</td><td>Elyezer</td><td>Replace our current SSHCommand class implementation with Fabric</td></tr>
 <tr><td>TBD</td><td>0%</td><td>Katello Disconnected</td><td>TBD</td><td>TBD</td></tr>
 </table>
