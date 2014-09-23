@@ -1,7 +1,7 @@
 <table>
 <tr><th>Date</th><th>Status</th><th>Task</th><th>Lead</th><th>Description</th><tr>
 <tr><td>9/22/2014</td><td><a href="/omaciel/robottelo/pull/1322">DONE</a> (09/09/2014)</td><td>Pythonic client provisioning</td><td>Elyezer</td><td>Enables the creation/manageability of clients for subscription and content consumption tests using python.</td></tr>
-<tr><td>9/22/2014</td><td>0%<td>Green Builds</td><td>Elyezer</td><td>Green builds for all Jenkins jobs for Smoke/API/CLI/UI. Failures should be regressions or real issues.</td></tr>
+<tr><td>9/22/2014</td><td>40% (API will be next, CLI is almost green and UI is stucking)<td>Green Builds</td><td>Elyezer</td><td>Green builds for all Jenkins jobs for Smoke/API/CLI/UI. Failures should be regressions or real issues.</td></tr>
 <tr><td>9/29/2014</td><td>0%</td><td><a href="/omaciel/robottelo/issues/1353">Update API tests</a></td><td>Jeremy</td><td>Update existing v1 API tests to use the new v2 layer.</td></tr>
 <tr><td>9/29/2014</td><td><a href="https://github.com/omaciel/robottelo/issues/1331">IN PROGRESS</a></td><td>Update UI tests</td><td>Sachin</td><td>Update existing UI tests to use v2 API code to build dependencies where possible.</td></tr>
 <tr><td>9/29/2014</td><td>0%</td><td>Manifest tests</td><td>Kedar</td><td>Start using real RH manifests to perform essential tests, specially for smoke test.</td></tr>
