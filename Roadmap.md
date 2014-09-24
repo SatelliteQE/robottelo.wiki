@@ -5,7 +5,7 @@
 <tr><td>9/29/2014</td><td>4 "interesting" modules left</td><td><a href="/omaciel/robottelo/issues/1353">Update API tests</a></td><td>Jeremy</td><td>Update existing v1 API tests to use the new v2 layer.</td></tr>
 <tr><td>9/29/2014</td><td><a href="https://github.com/omaciel/robottelo/issues/1331">IN PROGRESS</a></td><td>Update UI tests</td><td>Sachin</td><td>Update existing UI tests to use v2 API code to build dependencies where possible.</td></tr>
 <tr><td>9/29/2014</td><td>0%</td><td>Manifest tests</td><td>Kedar</td><td>Start using real RH manifests to perform essential tests, specially for smoke test.</td></tr>
-<tr><td>10/13/2014</td><td>0%</td><td><a href="https://github.com/omaciel/robottelo/issues/1331">End to End smoke tests</a></td><td>Og/Sachin</td><td>Add manifest and client registration, content consumption to smoke tests (all layers: API/CLI/UI)</td></tr>
+<tr><td>10/13/2014</td><td>0%</td><td><a href="https://github.com/omaciel/robottelo/issues/1428">End to End smoke tests</a></td><td>Og/Sachin</td><td>Add manifest and client registration, content consumption to smoke tests (all layers: API/CLI/UI)</td></tr>
 <tr><td>12/1/2014</td><td>0%</td><td>300 new automated tests</td><td>Og</td><td>Add 300 new automated tests (all layers: API/CLI/UI)</td></tr>
 <tr><td>TBD</td><td>0%</td><td>Capsules</td><td>TBD</td><td>TBD</td></tr>
 <tr><td>TBD</td><td>0%</td><td>ISO installer</td><td>Elyezer</td><td>Add support to automation so that we can trigger the installation of Satellite using ISO installer and trigger tests</td></tr>
