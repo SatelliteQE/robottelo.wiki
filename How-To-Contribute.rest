@@ -7,9 +7,6 @@ To make participation as pleasant as possible, this project adheres to the `Code
 
 Here are a few hints and rules to get you started:
 
-- Add yourself to the AUTHORS.rst_ file in an alphabetical fashion.
-  Every contribution is valuable and shall be credited.
-- If your change is noteworthy, add an entry to the changelog_.
 - No contribution is too small; please submit as many fixes for typos and grammar bloopers as you can!
 - Don’t *ever* break backward compatibility.
   If it ever *has* to happen for higher reasons, Robottelo will follow the proven procedures_ of the Twisted project.
