@@ -19,8 +19,7 @@ Welcome to the official wiki for the **Robottelo** project's Pull Request Testin
   - [Example 6: Running Tests with exporting the env variables](#example-6-running-tests-with-exporting-the-env-variables)
 
 - [FAQ](#faq)
-- [Contributing](#contributing)
-- [License](#license)
+
 
 ## Introduction to PRT in Robottelo
 
