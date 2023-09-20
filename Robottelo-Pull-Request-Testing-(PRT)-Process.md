@@ -71,7 +71,7 @@ This will trigger the PRT process, which will run the default test suite **(Sani
 ### Example 2: Using pytest Options
 
 If you want to run specific tests or use pytest options, you can provide the details in the PRT comment. For example:
-```
+```yaml
 "trigger": "test-robottelo"
 "pytest": "-k 'test_positive_create_with_auth_puppet_repo' tests/foreman/"
 ```
@@ -80,7 +80,7 @@ If you want to run specific tests or use pytest options, you can provide the det
 
 For pull requests related to Airgun or Nailgun, you can specify additional details in the PRT comment. Here's an example:
 
-```
+```yaml
 "trigger": "test-robottelo"
 "pytest": "-k 'test_positive_create_with_auth_puppet_repo' tests/foreman/"
 "airgun": "458"
@@ -90,7 +90,7 @@ For pull requests related to Airgun or Nailgun, you can specify additional detai
 ### Example 4: Running Tests for Provisioning Component
 
 To initiate automated testing for this pull request, including provisioning tests, add the following comment:
-```
+```yaml
 "trigger": "test-robottelo"
 "pytest": "tests/foreman/api/test_provisioning.py -k test_rhel_ipxe_provisioning"
 "provisioning": true
@@ -102,7 +102,7 @@ This comment will trigger the PRT process, which will run the specified provisio
 ### Example 5: Running Tests for custom inventory and pod size 
 
 To initiate automated testing for this pull request with custom inventory and pod size, add the following comment:
-```
+```yaml
 "trigger": "test-robottelo"
 "pytest": "-k 'test_positive_create_with_auth_puppet_repo' tests/foreman/"
 "inventory": "<invntory name>"
@@ -141,7 +141,7 @@ This comment will trigger the PRT process with the specified configurations, all
  
 To initiate automated testing for upgrade all tiers with specific configurations, add the following comment:
 
-```
+```yaml
 trigger: test-robottelo
 pytest: tests/foreman/api/test_product.py -k test_positive_create_with_name
 env:
