@@ -17,6 +17,7 @@ Welcome to the official wiki for the **Robottelo** project's Pull Request Testin
   - [Example 4: Running Tests for Provisioning Component](#example-4-running-tests-for-provisioning-component)
   - [Example 5: Running Tests for custom inventory and pod size](#example-5-running-tests-for-custom-inventory-and-pod-size)
   - [Example 6: Running Tests with exporting the env variables](#example-6-running-tests-with-exporting-the-env-variables)
+  - [Example 7: Running Upgrade All Tier Tests with PRT](#example-7-running-upgrade-all-tier-tests-with-prt)
 
 - [FAQ](#faq)
 
@@ -137,7 +138,7 @@ This comment will trigger the PRT process with the specified configurations, all
 > **Warning:** Do not pass sensitive information or secrets as environment variables in PRT comments. Environment variables in PRT comments are visible to anyone with access to the pull request, and exposing sensitive information in this way can lead to security risks. Ensure that any environment variables used in testing do not contain confidential data or secrets.
 
 
-### Example 6: Running Upgrade All Tier Tests with PRT
+### Example 7: Running Upgrade All Tier Tests with PRT
  
 To initiate automated testing for upgrade all tiers with specific configurations, add the following comment:
 
