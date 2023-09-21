@@ -76,6 +76,17 @@ If you want to run specific tests or use pytest options, you can provide the det
 "trigger": "test-robottelo"
 "pytest": "-k 'test_positive_create_with_auth_puppet_repo' tests/foreman/"
 ```
+To select and run multiple tests from a module, you can use the "or" keyword. You don't even need to provide the full test name in the pattern. For example:
+```yaml
+"trigger": "test-robottelo"
+"pytest": "tests/foreman/cli/test_satellitesync.py -k 'version_custom_repo or library_custom_repo or repository_docker'"
+```
+would collect:
+```
+  <Function test_positive_export_version_custom_repo>
+  <Function test_positive_export_library_custom_repo>
+  <Function test_positive_export_repository_docker>
+```
 
 ### Example 3: Running Tests for Airgun or Nailgun PRs
 
