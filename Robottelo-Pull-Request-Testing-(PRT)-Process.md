@@ -18,6 +18,7 @@ Welcome to the official wiki for the **Robottelo** project's Pull Request Testin
   - [Example 5: Running Tests for custom inventory and pod size](#example-5-running-tests-for-custom-inventory-and-pod-size)
   - [Example 6: Running Tests with exporting the env variables](#example-6-running-tests-with-exporting-the-env-variables)
   - [Example 7: Running Upgrade All Tier Tests with PRT](#example-7-running-upgrade-all-tier-tests-with-prt)
+  - [Example 8: Running tests using specific fixtures from PRT](#example-8-prt-running-tests-using-specific-fixture)
 
 - [FAQ](#faq)
 
