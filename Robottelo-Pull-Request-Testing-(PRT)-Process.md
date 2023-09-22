@@ -169,6 +169,25 @@ In this example:
 
 This comment will trigger the PRT process with the specified configurations, allowing you to perform an upgrade on all tiers with the defined environment variables.
 
+
+### Example 8: PRT running Tests using specific fixture
+ 
+If you have made changes in the specific fixture and would like to execute all tests using that fixture, then use the `--uses-fixtures` option with pytest:
+
+```
+trigger: test-robottelo
+pytest: --uses-fixtures rhel_contenthost tests/foreman/
+```
+
+In this example:
+- `rhel_contenthost` is the fixture name that is being used in multiple tests in the `tests/foreman` directory. 
+
+You can limit the test collection by changing to a directory like `tests/foreman/api` or a specific module like `tests/foreman/api/test_product.py`. 
+
+Also, you can mention multiple fixtures to collect tests for like `--uses-fixtures rhel_contenthost rhel7_contenthost`
+
+
+
 ## FAQ
 
 **Q: What is the purpose of the Pull Request Testing (PRT) process in Robottelo?**
