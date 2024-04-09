@@ -13,7 +13,8 @@ Welcome to the official wiki for the **Robottelo** project's Pull Request Testin
 - [Usage Examples](#usage-examples)
   - [Example 1: Basic PRT Comment](#example-1-basic-prt-comment)
   - [Example 2: Using pytest Options](#example-2-using-pytest-options)
-  - [Example 3: Running Tests for Airgun or Nailgun PRs](#example-3-running-tests-for-airgun-or-nailgun-prs)
+  - [Example 3: Running Tests for Airgun, Nailgun, or Broker PRs
+](#example-3-running-tests-for-airgun-nailgun-or-broker-prs)
   - [Example 4: Running Tests for Provisioning Component](#example-4-running-tests-for-provisioning-component)
   - [Example 5: Running Tests for custom inventory and pod size](#example-5-running-tests-for-custom-inventory-and-pod-size)
   - [Example 6: Running Tests with exporting the env variables](#example-6-running-tests-with-exporting-the-env-variables)
@@ -89,7 +90,7 @@ would collect:
   <Function test_positive_export_repository_docker>
 ```
 
-### Example 3: Running Tests for Airgun, Nailgun, or Broker PRs
+### Example 3: Running Tests for Airgun, Nailgun or Broker PRs
 
 For pull requests related to Airgun, Nailgun, or Broker, you can specify additional details in the PRT comment. Here's an example:
 
