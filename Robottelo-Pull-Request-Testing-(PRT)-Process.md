@@ -89,15 +89,16 @@ would collect:
   <Function test_positive_export_repository_docker>
 ```
 
-### Example 3: Running Tests for Airgun or Nailgun PRs
+### Example 3: Running Tests for Airgun, Nailgun, or Broker PRs
 
-For pull requests related to Airgun or Nailgun, you can specify additional details in the PRT comment. Here's an example:
+For pull requests related to Airgun, Nailgun, or Broker, you can specify additional details in the PRT comment. Here's an example:
 
 ```yaml
 "trigger": "test-robottelo"
 "pytest": "-k 'test_positive_create_with_auth_puppet_repo' tests/foreman/"
 "airgun": "458"
 "nailgun": "227"
+"broker": "282"
 ```
 
 ### Example 4: Running Tests for Provisioning Component
