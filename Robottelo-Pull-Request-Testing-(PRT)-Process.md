@@ -20,6 +20,7 @@ Welcome to the official wiki for the **Robottelo** project's Pull Request Testin
   - [Example 6: Running Tests with exporting the env variables](#example-6-running-tests-with-exporting-the-env-variables)
   - [Example 7: Running Upgrade All Tier Tests with PRT](#example-7-running-upgrade-all-tier-tests-with-prt)
   - [Example 8: Running tests using specific fixtures from PRT](#example-8-prt-running-tests-using-specific-fixture)
+  - [Example 9: Running tests against upstream PRs](#example-9-running-tests-against-upstream-prs)
 
 - [FAQ](#faq)
 
@@ -189,6 +190,26 @@ You can limit the test collection by changing to a directory like `tests/foreman
 
 Also, you can mention multiple fixtures to collect tests for like `--uses-fixtures rhel_contenthost rhel7_contenthost`
 
+
+### Example 8: Running tests against upstream PRs
+
+For pull requests that have automation that depends on open, upstream PRs in theforeman and Katello orgs, you can specify additional details in the PRT comment. Here's an example:
+
+```yaml
+"trigger": "test-robottelo"
+"pytest": "-k 'test_positive_create_with_auth_puppet_repo' tests/foreman/"
+"theforeman":
+    "foreman": "10138"
+    "foreman-installer": "930"
+"Katello":
+    "katello": "10977"
+```
+
+Please note:
+* Upstream PRT can only run against the master branch
+* You may only specify repositories that have packit builds. If you are unsure look at the PR you want to build with and look for a CI check that says `rpm-build:rhel-8-x86_64`.
+* You can only specify one PR number per repo. If you need multiple PRs from the same repo, ask the author to create a PR with the other PRs rebased onto it.
+* You can specify as many repositories per organization as you want, however we only support `theforeman` and `Katello` organizations right now.
 
 
 ## FAQ
