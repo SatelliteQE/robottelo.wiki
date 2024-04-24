@@ -191,7 +191,7 @@ You can limit the test collection by changing to a directory like `tests/foreman
 Also, you can mention multiple fixtures to collect tests for like `--uses-fixtures rhel_contenthost rhel7_contenthost`
 
 
-### Example 8: Running tests against upstream PRs
+### Example 9: Running tests against upstream PRs
 
 For pull requests that have automation that depends on open, upstream PRs in theforeman and Katello orgs, you can specify additional details in the PRT comment. Here's an example:
 
