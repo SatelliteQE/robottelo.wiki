@@ -196,13 +196,13 @@ Also, you can mention multiple fixtures to collect tests for like `--uses-fixtur
 For pull requests that have automation that depends on open, upstream PRs in theforeman and Katello orgs, you can specify additional details in the PRT comment. Here's an example:
 
 ```yaml
-"trigger": "test-robottelo"
-"pytest": "-k 'test_positive_create_with_auth_puppet_repo' tests/foreman/"
-"theforeman":
-    "foreman": "10138"
-    "foreman-installer": "930"
-"Katello":
-    "katello": "10977"
+trigger: test-robottelo
+pytest: -k 'test_positive_create_with_auth_puppet_repo' tests/foreman/
+theforeman:
+    foreman": 10138
+    foreman-installer: 930
+Katello:
+    katello: 10977
 ```
 
 Please note:
