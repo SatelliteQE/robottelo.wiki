@@ -148,7 +148,9 @@ env:
 In this example:
 - `"env"` is used to define environment variables, and `"ROBOTTELO_ui__record_video": true` sets the `ROBOTTELO_ui__record_video` environment variable to `true`. 
 
-This comment will trigger the PRT process with the specified configurations, allowing you to run tests on a specific environment with the defined environment variables. 
+This comment will trigger the PRT process with the specified configurations, allowing you to run tests on a specific environment with the defined environment variables.
+
+> **NOTE:** Please try to use the code block while using the PRT comment while using the `env` node
 
 > **Warning:** Do not pass sensitive information or secrets as environment variables in PRT comments. Environment variables in PRT comments are visible to anyone with access to the pull request, and exposing sensitive information in this way can lead to security risks. Ensure that any environment variables used in testing do not contain confidential data or secrets.
 
