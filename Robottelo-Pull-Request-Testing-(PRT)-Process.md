@@ -21,6 +21,8 @@ Welcome to the official wiki for the **Robottelo** project's Pull Request Testin
   - [Example 7: Running Upgrade All Tier Tests with PRT](#example-7-running-upgrade-all-tier-tests-with-prt)
   - [Example 8: Running tests using specific fixtures from PRT](#example-8-prt-running-tests-using-specific-fixture)
   - [Example 9: Running tests against upstream PRs](#example-9-running-tests-against-upstream-prs)
+  - [Example 10: Running tests against upstream PRs with specific RHEL version ](#example-10-running-tests-against-upstream-prs-with-specific-rhel-version)
+
 
 - [FAQ](#faq)
 
@@ -206,6 +208,22 @@ theforeman:
 Katello:
     katello: 10977
 ```
+
+### Example 10: Running tests against upstream PRs with specific RHEL version 
+
+`deploy_rhel_version` must be passed in the PRT comment for running the pytest with Satellite specific rhel version. Here's an example:
+
+```yaml
+trigger: test-robottelo
+pytest: -k 'test_positive_create_with_auth_puppet_repo' tests/foreman/
+deploy_rhel_version: 9
+theforeman:
+    foreman": 10138
+    foreman-installer: 930
+Katello:
+    katello: 10977
+```
+
 
 Please note:
 * Upstream PRT can only run against the master branch
