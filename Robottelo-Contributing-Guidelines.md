@@ -51,7 +51,7 @@ The goal is to ensure contributors can efficiently locate existing helpers, add 
 - Understand the test generation mechanism through the supportability configuration. [Link to the documentation].
 
 ### Test Writing Conventions
-Each test needs to start with `test_` in its name to be properly collected by pytest. The test must include a docstring containing critical information and several keywords for documentation and tracking:
+Each test needs to start with `test_` in its name to be properly collected by pytest. The test must include a docstring containing critical information and several keywords for documentation and tracking. See the [Test Case Naming Conventions](Test-Case-Naming-Conventions) wiki page for more details.
 
 #### Required Docstring Content:
 - **Short Description**: Briefly describe what the test does.
