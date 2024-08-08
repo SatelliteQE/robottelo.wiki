@@ -1,4 +1,4 @@
-How To Contribute
+Robottelo Setup
 =================
 
 Every open source project lives from the generous help by contributors that sacrifice their time and **Robottelo** is no different.
