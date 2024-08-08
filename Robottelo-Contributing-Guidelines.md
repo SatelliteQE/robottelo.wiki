@@ -1,21 +1,28 @@
 # Robottelo Contributing Guidelines and Best Practices
 
 ## Table of Contents
-- [Introduction](#introduction)
-- [General Best Practices](#general-best-practices)
-- [Test Case Guidelines](#test-case-guidelines)
-  - [Test Case IDs](#test-case-ids)
-  - [Test Structure](#test-structure)
-  - [Test Generation Mechanism](#test-generation-mechanism)
-- [Writing and Organizing Code](#writing-and-organizing-code)
-  - [Helper Functions](#helper-functions)
-  - [Using Fixtures](#using-fixtures)
-  - [Using Constants](#using-constants)
-  - [Packages and Modules](#packages-and-modules)
-- [Finalizers](#finalizers)
-- [Logging Guidelines](#logging-guidelines)
-- [Pull Request Guidelines](#pull-request-guidelines)
-- [FAQs](#faqs)
+- [Robottelo Contributing Guidelines and Best Practices](#robottelo-contributing-guidelines-and-best-practices)
+  - [Table of Contents](#table-of-contents)
+  - [Introduction](#introduction)
+  - [General Best Practices](#general-best-practices)
+  - [Test Case Guidelines](#test-case-guidelines)
+    - [Test Case IDs](#test-case-ids)
+    - [Test Structure](#test-structure)
+    - [Test Generation Mechanism](#test-generation-mechanism)
+    - [Test Writing Conventions](#test-writing-conventions)
+      - [Required Docstring Content:](#required-docstring-content)
+      - [Optional Docstring Keywords:](#optional-docstring-keywords)
+      - [Inherited or Test-Specific Keywords:](#inherited-or-test-specific-keywords)
+      - [Validating Docstrings:](#validating-docstrings)
+  - [Writing and Organizing Code](#writing-and-organizing-code)
+    - [Helper Functions](#helper-functions)
+    - [Using Fixtures](#using-fixtures)
+    - [Using Constants](#using-constants)
+    - [Packages and Modules](#packages-and-modules)
+  - [Finalizers](#finalizers)
+  - [Logging Guidelines](#logging-guidelines)
+  - [Pull Request Guidelines](#pull-request-guidelines)
+  - [FAQs](#faqs)
 
 ---
 
@@ -42,6 +49,34 @@ The goal is to ensure contributors can efficiently locate existing helpers, add 
 
 ### Test Generation Mechanism
 - Understand the test generation mechanism through the supportability configuration. [Link to the documentation].
+
+### Test Writing Conventions
+Each test needs to start with `test_` in its name to be properly collected by pytest. The test must include a docstring containing critical information and several keywords for documentation and tracking:
+
+#### Required Docstring Content:
+- **Short Description**: Briefly describe what the test does.
+- **:id:** Unique identifier for the test (e.g., using `uuidgen` or `python -c 'import uuid; print(uuid.uuid4())'`).
+- **:parametrized:** `{yes|no}` Specify if the test is parametrized (using `@pytest.mark.parametrize`). This is important for tools like Polarion.
+- **:setup:** Describe steps needed to prepare the testing environment, often handled by fixtures.
+- **:steps:** Describe the steps the test performs.
+- **:expectedresults:** Describe the expected outcomes of the test.
+
+#### Optional Docstring Keywords:
+- **:BlockedBy:** `SAT-12345` Use to skip the test until a specific Jira issue is resolved.
+- **:Verifies:** `SAT-67890` Use to indicate that the test covers a particular Jira issue.
+- **:customerscenario:** `true` Use if the test covers a bug linked to a customer case.
+
+#### Inherited or Test-Specific Keywords:
+- **:CaseAutomation:** `{Automated|NotAutomated|ManualOnly}` Typically set to Automated.
+- **:CaseComponent:** `<component_name>` E.g., Repositories, ActivationKeys.
+- **:team:** `<team_name>` E.g., Phoenix-subscriptions, Rocket.
+- **:CaseImportance:** `{Critical|High|Medium|Low}` Based on the importance or severity of the issue being tested.
+
+#### Validating Docstrings:
+- To check the validity of docstrings, use the command:
+  ```bash
+  $ make test-docstrings
+  ```
 
 ## Writing and Organizing Code
 
