@@ -81,7 +81,7 @@ Before you commit your changes and prepare a Pull Request (PR), please make sure
   C: 16, 0: Missing class docstring (missing-docstring)
   C: 18, 4: Missing method docstring (missing-docstring)
   R: 16, 0: Too many public methods (52/20) (too-many-public-methods)
-  
+
   (branch_name) $ pep8 --first --show-source  tests/ui/test_operatingSys.py -v
   user configuration: /Users/omaciel/.config/pep8
   checking tests/ui/test_operatingSys.py

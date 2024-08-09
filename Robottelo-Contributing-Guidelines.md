@@ -102,7 +102,7 @@ Each test needs to start with `test_` in its name to be properly collected by py
   - `contenthosts.py`: Houses content host creation fixtures.
   - `sat_cap_factory.py`: Contains satellite/capsule creation fixtures.
   - `xdist.py`: Manages xDist distribution for Robottelo tests.
-  
+
 - **Robottelo**: Contains modules for helper functions:
   - `host_helpers/`: Houses `APIFactory`, `CLIFactory`, `UIFactory`, and mixin classes.
   - `utils/`: General utilities that do not operate on hosts directly.

@@ -42,7 +42,7 @@ A contributor creates a pull request from their forked repository to the main Ro
 The PRT process is initiated by the PR author, who writes a PRT comment in the PR. This comment should include:
 
    - **Trigger Statement**: The comment should contain a trigger statement such as `"trigger": "test-robottelo"`. This statement is essential for the Jenkins job to identify the request for automated testing.
-   
+
    - **Test Details**: The PR author specifies the details of the tests to be run for the project. This can include information about which tests should be executed and any specific test configurations.
 
 ### Step 3: Automated Testing
@@ -50,7 +50,7 @@ The PRT process is initiated by the PR author, who writes a PRT comment in the P
 Once the PRT comment is added with the trigger statement and test details, the automated testing process is initiated as follows:
 
    - **Test Trigger**: The presence of the trigger statement in the comment automatically triggers the Jenkins job for automated testing as part of the pull request's CI/CD pipeline.
-   
+
    - **Test Execution**: Jenkins executes the specified tests based on the provided details. This can include running specific test suites, using pytest options, or following other test configurations as defined in the comment.
 
 ### Step 4: Review and Reporting
@@ -60,7 +60,7 @@ After the automated tests have been executed, the pull request proceeds to manua
 Once the review is complete and all tests have passed, the results are reported using the following methods:
 
    - **GitHub Status API**: The test results are uploaded to GitHub's status API, providing a clear indication on the PR page that all tests have passed successfully.
-   
+
    - **Jenkins Build Number**: The Jenkins build number associated with the PR is also displayed, allowing reviewers to cross-reference the build details if needed. This provides more insights into the testing process and results, ensuring a comprehensive review.
 
 ## Usage Examples
@@ -117,7 +117,7 @@ To initiate automated testing for this pull request, including provisioning test
 This comment will trigger the PRT process, which will run the specified provisioning test using the provided pytest options.
 
 
-### Example 5: Running Tests for custom inventory and pod size 
+### Example 5: Running Tests for custom inventory and pod size
 
 To initiate automated testing for this pull request with custom inventory and pod size, add the following comment:
 ```yaml
@@ -129,13 +129,13 @@ To initiate automated testing for this pull request with custom inventory and po
 
 In this example:
 
-- `"inventory": indicates that an ansible inventory name from satlab  
+- `"inventory": indicates that an ansible inventory name from satlab
 - `"pod_resources_size": "large"` sets the pod resource size to 'large' for this testing session.
 
 This comment will trigger the PRT process with the specified configurations, allowing you to customize the test environment based on your requirements.
 
 
-### Example 6: Running Tests with exporting the env variables 
+### Example 6: Running Tests with exporting the env variables
 
 To initiate automated testing for this pull request on a specific environment and set environment variables, add the following comment:
 
@@ -148,7 +148,7 @@ env:
 
 
 In this example:
-- `"env"` is used to define environment variables, and `"ROBOTTELO_ui__record_video": true` sets the `ROBOTTELO_ui__record_video` environment variable to `true`. 
+- `"env"` is used to define environment variables, and `"ROBOTTELO_ui__record_video": true` sets the `ROBOTTELO_ui__record_video` environment variable to `true`.
 
 This comment will trigger the PRT process with the specified configurations, allowing you to run tests on a specific environment with the defined environment variables.
 
@@ -158,7 +158,7 @@ This comment will trigger the PRT process with the specified configurations, all
 
 
 ### Example 7: Running Upgrade All Tier Tests with PRT
- 
+
 To initiate automated testing for upgrade all tiers with specific configurations, add the following comment:
 
 ```yaml
@@ -179,7 +179,7 @@ This comment will trigger the PRT process with the specified configurations, all
 
 
 ### Example 8: PRT running Tests using specific fixture
- 
+
 If you have made changes in the specific fixture and would like to execute all tests using that fixture, then use the `--uses-fixtures` option with pytest:
 
 ```
@@ -188,9 +188,9 @@ pytest: --uses-fixtures rhel_contenthost tests/foreman/
 ```
 
 In this example:
-- `rhel_contenthost` is the fixture name that is being used in multiple tests in the `tests/foreman` directory. 
+- `rhel_contenthost` is the fixture name that is being used in multiple tests in the `tests/foreman` directory.
 
-You can limit the test collection by changing to a directory like `tests/foreman/api` or a specific module like `tests/foreman/api/test_product.py`. 
+You can limit the test collection by changing to a directory like `tests/foreman/api` or a specific module like `tests/foreman/api/test_product.py`.
 
 Also, you can mention multiple fixtures to collect tests for like `--uses-fixtures rhel_contenthost rhel7_contenthost`
 
@@ -209,7 +209,7 @@ Katello:
     katello: 10977
 ```
 
-### Example 10: Running tests against upstream PRs with specific RHEL version 
+### Example 10: Running tests against upstream PRs with specific RHEL version
 
 `deploy_rhel_version` must be passed in the PRT comment for running the pytest with Satellite specific rhel version. Here's an example:
 
@@ -264,7 +264,7 @@ A: Yes, you can use environment variables in your PRT comment to run tests on sp
 
 **Q: What should I do if I encounter issues or have questions about the PRT process?**
 
-A: If you encounter any issues or have questions related to the PRT process, you can reach out ##team-satellite-automation slack channel 
+A: If you encounter any issues or have questions related to the PRT process, you can reach out ##team-satellite-automation slack channel
 
 **Q: How much delay does the PRT process typically have before starting tests?**
 
@@ -277,5 +277,3 @@ A: The PRT process includes a 5-minute delay before it starts picking up your pu
 This intentional delay is a part of the normal PRT workflow and is designed to ensure that your pull request testing runs smoothly and without interruptions.
 
 Feel free to modify these FAQ entries to fit your project's specific context and add any additional questions that you think would be relevant to your users.
-
-
