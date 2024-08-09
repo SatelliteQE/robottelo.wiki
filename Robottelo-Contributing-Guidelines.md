@@ -55,7 +55,7 @@ Each test needs to start with `test_` in its name to be properly collected by py
 
 #### Required Docstring Content:
 - **Short Description**: Briefly describe what the test does.
-- **:id:** Unique identifier for the test (e.g., using `uuidgen` or `python -c 'import uuid; print(uuid.uuid4())'`).
+- **:<zero-width space>id:** Unique identifier for the test (e.g., using `uuidgen` or `python -c 'import uuid; print(uuid.uuid4())'`).
 - **:parametrized:** `{yes|no}` Specify if the test is parametrized (using `@pytest.mark.parametrize`). This is important for tools like Polarion.
 - **:setup:** Describe steps needed to prepare the testing environment, often handled by fixtures.
 - **:steps:** Describe the steps the test performs.
