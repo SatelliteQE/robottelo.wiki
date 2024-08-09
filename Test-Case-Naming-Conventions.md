@@ -42,29 +42,29 @@ Propose a standard nomenclature process for naming test cases
     * create_
       * composite
     * update_
-        * description
+      * description
     * delete_
     * search_
     * add_
-        * repo
-        * cv
-        * repos
-        * cvs
-        * puppet_module
-        * filter
-        * component
+      * repo
+      * cv
+      * repos
+      * cvs
+      * puppet_module
+      * filter
+      * component
     * remove_
-        * repo
-        * cv
-        * repos
-        * cvs
-        * filter
+      * repo
+      * cv
+      * repos
+      * cvs
+      * filter
     * clone_
     * synchronize_
     * promote_
       * with_
-          * rh content
-          * custom content
+        * rh content
+        * custom content
       * by_
         * name
         * description
@@ -72,10 +72,10 @@ Propose a standard nomenclature process for naming test cases
     * set_
     * end_to_end
 
-
 ## Concrete Examples
 
-### For Organizations:
+### For Organizations
+
 * def test_positive_create_with_name
 * def test_positive_create_with_description
 * def test_positive_create_with_label
@@ -85,17 +85,20 @@ Propose a standard nomenclature process for naming test cases
 * def test_positive_add_location
 * def test_positive_remove_location
 
-### For Products:
+### For Products
+
 * def test_positive_create_with_name
 * def test_positive_add_{yum,puppet,doker}_repo
 * def test_positive_add_{yum,puppet,doker}_repos
 
-### For Repositories:
+### For Repositories
+
 * def test_positive_create_with_name
 * def test_positive_create_{yum,puppet,doker}
 * def test_positive_synchronize_{yum,puppet,doker}
 
-### For Content Views:
+### For Content Views
+
 * def test_positive_create_with_name
 * def test_positive_create_with_{yum,puppet,docker} (**@tier2** for **UI** only!)
 * def test_positive_create_composite_with_name
@@ -104,13 +107,16 @@ Propose a standard nomenclature process for naming test cases
 * def test_positive_publish_{once,multiple}
 * def test_positive_promote_{once,multiple}
 
-### For Locations:
+### For Locations
+
 * def test_positive_create_with_users
 * def test_positive_add_users
 * def test_positive_update_users
 
-### For Hosts:
+### For Hosts
+
 * def test_positive_update_domain
 
 ### For tests that verify a Bugzilla or Redmine issue
+
 * def test_verify_{bugzilla,redmine}_xxxx
