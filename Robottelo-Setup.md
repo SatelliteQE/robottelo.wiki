@@ -194,3 +194,19 @@ pytest tests/foreman/api/test_ping.py
 ```
 
 The test should pass without errors.
+
+## UI testing setup
+
+docker run
+
+```yaml
+ui:
+  browser: remote
+  webkaifuku:
+    webdriver_options:
+      command_executor: http://localhost:4444
+```
+
+http://localhost:4444/ui/#/sessions
+
+Advanced, make robottelo env, git clone airgun, remove airgun, symlink local one.
