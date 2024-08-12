@@ -203,7 +203,7 @@ For pull requests that have automation that depends on open, upstream PRs in the
 trigger: test-robottelo
 pytest: -k 'test_positive_create_with_auth_puppet_repo' tests/foreman/
 theforeman:
-    foreman": 10138
+    foreman: 10138
     foreman-installer: 930
 Katello:
     katello: 10977
@@ -218,7 +218,7 @@ trigger: test-robottelo
 pytest: -k 'test_positive_create_with_auth_puppet_repo' tests/foreman/
 deploy_rhel_version: 9
 theforeman:
-    foreman": 10138
+    foreman: 10138
     foreman-installer: 930
 Katello:
     katello: 10977
