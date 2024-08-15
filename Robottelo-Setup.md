@@ -239,7 +239,7 @@ In robottelo venv, remove the existing installation of airgun.
 uv pip uninstall airgun
 ```
 
-And install airgun in the development mode - `-e, --editable`, passing the path to the airgun directory as an argument.
+And install airgun in the [development mode](https://setuptools.pypa.io/en/latest/userguide/development_mode.html) - `-e, --editable`, passing the path to the airgun directory as an argument.
 ```sh
 uv pip install --editable ~/airgun
 ```
