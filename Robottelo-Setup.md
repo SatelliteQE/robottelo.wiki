@@ -10,6 +10,7 @@
       - [Additional configuration](#additional-configuration)
     - [Run tests](#run-tests)
   - [UI testing setup](#ui-testing-setup)
+    - [Advanced setup - airgun development](#advanced-setup---airgun-development)
 
 ## Install system dependencies
 
