@@ -9,6 +9,7 @@
     - [Configuration](#configuration)
       - [Additional configuration](#additional-configuration)
     - [Run tests](#run-tests)
+  - [UI testing setup](#ui-testing-setup)
 
 ## Install system dependencies
 
@@ -196,17 +197,80 @@ pytest tests/foreman/api/test_ping.py
 The test should pass without errors.
 
 ## UI testing setup
+This section describes how to set up robottelo for UI testing.
 
-docker run
+There are multiple ways to run UI tests - different browsers and webdrivers. The default browser used by robottelo is `chrome` and the [webdriver_kaifuku](https://github.com/RedHatQE/webdriver_kaifuku) driver.
+This guide walks you through the setup using the default settings. They contain a minimal setting that should quickly get you started with UI testing.
 
-```yaml
-ui:
-  browser: remote
-  webkaifuku:
-    webdriver_options:
-      command_executor: http://localhost:4444
+A prerequisite is having a Selenium Grid running. You can spin it up in a container if you do not have one.
+
+```text
+podman run -d -p 4444:4444 -p 5900:5900 --shm-size="2g" -e SE_VNC_NO_PASSWORD=1 docker.io/selenium/standalone-chrome:latest
 ```
 
-http://localhost:4444/ui/#/sessions
+If you do not have Grid running on `localhost` on port `4444`, change the `ui.grid_url` setting. You could use the `settings.local.yaml` for that.
 
-Advanced, make robottelo env, git clone airgun, remove airgun, symlink local one.
+```yaml
+# settings.local.yaml
+---
+ui:
+  grid_url: http://<fqdn-of-your-grid>:<grid-hub-listen-port>
+```
+
+
+Try to run a UI test
+```sh
+pytest tests/foreman/ui/test_operatingsystem.py::test_positive_verify_os_name
+```
+
+While the test is running, you should see an active session on your [Selenium Grid](http://localhost:4444/ui/#/sessions) in the _Sessions_ section.
+
+
+### Advanced setup - airgun development
+make robottelo env
+
+```sh
+git clone --origin upstream git@github.com:SatelliteQE/airgun.git
+```
+
+In robottelo venv, remove the existing installation of airgun.
+```sh
+uv pip uninstall airgun
+```
+
+And install airgun in the development mode - `-e, --editable`, passing the path to the airgun directory as an argument.
+```sh
+uv pip install --editable ~/airgun
+```
+> [!WARNING]  
+> Keep in mind that every time you run `pip install -r requirements.txt`, airgun is updated to the latest version, overriding the editable install.
+
+Let's do a simple patch in airgun, add `sleep` to give us more time to investigate what is on the Operating Systems page.
+
+```patch
+diff --git a/airgun/entities/os.py b/airgun/entities/os.py
+index 827c46a..2752044 100644
+--- a/airgun/entities/os.py
++++ b/airgun/entities/os.py
+@@ -33,6 +33,8 @@ class OperatingSystemEntity(BaseEntity):
+     def search(self, value):
+         """Search for operating system entity"""
+         view = self.navigate_to(self, 'All')
++        import time
++        time.sleep(200)
+         return view.search(value)
+ 
+     def read(self, entity_name, widget_names=None):
+```
+
+Apply the patch:
+
+```sh
+git apply /tmp/the.patch
+```
+
+From robottelo directory, run the test:
+
+```sh
+pytest tests/foreman/ui/test_operatingsystem.py::test_positive_verify_os_name
+```
