@@ -94,15 +94,15 @@ git remote add origin git@github.com:<your-github-username>/robottelo.git
 ```
 
 ### Install dependencies
-
-Optional: Install [uv](https://github.com/astral-sh/uv) package manager which
-is blazingly fast - [10-100x faster](
-https://github.com/astral-sh/uv/blob/main/BENCHMARKS.md) than `pip`.
-
-```text
-pip install uv
-```
-
+> [!TIP]
+> Optional: Install [uv](https://github.com/astral-sh/uv) package manager which
+> is blazingly fast - [10-100x faster](
+> https://github.com/astral-sh/uv/blob/main/BENCHMARKS.md) than `pip`.
+> 
+> ```text
+> pip install uv
+> ```
+ 
 Install requirements. If you do not want to use `uv`, start the command with
 `pip`. Make sure the virtual environment is activated.
 
