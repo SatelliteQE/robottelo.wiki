@@ -275,3 +275,89 @@ From robottelo directory, run the test:
 ```sh
 pytest tests/foreman/ui/test_operatingsystem.py::test_positive_verify_os_name
 ```
+
+## Developer Setup
+
+This section guides you through setting up your development environment for robottelo.
+
+### Install Pre-Commit Hooks
+
+Pre-commit hooks help ensure code quality and consistency before code is committed by automatically running checks such as formatting, linting, and security checks.
+
+#### Steps to Set Up Pre-Commit Hooks
+
+1. **Install Pre-Commit**
+
+   Activate your virtual environment and run:
+
+   ```sh
+   uv tool install pre-commit
+   ```
+2. **Install Pre-Commit Hooks**
+   Run the following command to install the hooks defined in the .pre-commit-config.yaml file:
+   ```sh
+   pre-commit install --install-hooks
+   ```
+3. **Run Pre-Commit Manually**
+   To check all files manually, run:
+   ```sh
+   pre-commit run --all-files
+   ```
+
+### Code Linting with Ruff
+
+Ruff is a fast and efficient Python linter that checks your code for style violations and other issues, ensuring consistency across the project. It’s installed automatically when you install the optional dependencies. You can also install it by running the following command.
+
+```sh
+uv tool install ruff
+```
+
+> [!TIP]
+> In most cases, you won't need to run Ruff manually because it's integrated into the pre-commit hooks. Ruff will automatically apply linting and formatting whenever you commit changes.
+
+#### Using Ruff
+
+Once installed, you can manually run Ruff on your code to check for issues.
+
+To lint a specific file or directory, use:
+
+```sh
+ruff <file_or_directory>
+```
+
+For example:
+
+```sh
+ruff tests/
+```
+This will lint all Python files in the tests/ directory.
+
+**Auto-Fixing with Ruff**
+
+Ruff has an auto-fix feature that can automatically correct some common issues. To run Ruff in auto-fix mode, use:
+
+```sh
+ruff --fix <file_or_directory>
+```
+
+For example, to auto-fix all issues in the current directory:
+
+```sh
+ruff --fix .
+```
+
+**Unsafe Fixes**
+
+In rare cases, you may need to apply more aggressive fixes that could potentially change the behavior of your code. To do this, you can run Ruff with the `--unsafe-fixes` option:
+
+```sh
+ruff check --fix --unsafe-fixes <file_or_directory>
+```
+> [!WARNING]
+> Use this option cautiously, as it can apply changes that might impact the functionality of your code.
+
+**Pre-Commit Hooks**
+
+Ruff is integrated with the pre-commit hooks in this project, so most of the time, simply running `git commit` will automatically apply Ruff linting and formatting. The pre-commit hook will handle both safe linting and formatting, keeping your codebase clean and consistent.
+
+In most cases, you’ll be fine relying on pre-commit to handle Ruff, and there’s no need to run Ruff manually unless you want to apply unsafe fixes.
