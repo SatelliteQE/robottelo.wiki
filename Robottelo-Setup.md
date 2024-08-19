@@ -11,6 +11,11 @@
     - [Run tests](#run-tests)
   - [UI testing setup](#ui-testing-setup)
     - [Advanced setup - airgun development](#advanced-setup---airgun-development)
+  - [Developer Setup](#developer-setup)
+    - [Install Pre-Commit Hooks](#install-pre-commit-hooks)
+      - [Steps to Set Up Pre-Commit Hooks](#steps-to-set-up-pre-commit-hooks)
+    - [Code Linting with Ruff](#code-linting-with-ruff)
+      - [Using Ruff](#using-ruff)
 
 ## Install system dependencies
 
@@ -94,15 +99,16 @@ git remote add origin git@github.com:<your-github-username>/robottelo.git
 ```
 
 ### Install dependencies
+>
 > [!TIP]
 > Optional: Install [uv](https://github.com/astral-sh/uv) package manager which
 > is blazingly fast - [10-100x faster](
 > https://github.com/astral-sh/uv/blob/main/BENCHMARKS.md) than `pip`.
-> 
+>
 > ```text
 > pip install uv
 > ```
- 
+
 Install requirements. If you do not want to use `uv`, start the command with
 `pip`. Make sure the virtual environment is activated.
 
@@ -198,6 +204,7 @@ pytest tests/foreman/api/test_ping.py
 The test should pass without errors.
 
 ## UI testing setup
+
 This section describes how to set up robottelo for UI testing.
 
 There are multiple ways to run UI tests - different browsers and webdrivers. The default browser used by robottelo is `chrome` and the [webdriver_kaifuku](https://github.com/RedHatQE/webdriver_kaifuku) driver.
@@ -218,16 +225,16 @@ ui:
   grid_url: http://<fqdn-of-your-grid>:<grid-hub-listen-port>
 ```
 
-
 Try to run a UI test
+
 ```sh
 pytest tests/foreman/ui/test_operatingsystem.py::test_positive_verify_os_name
 ```
 
 While the test is running, you should see an active session on your [Selenium Grid](http://localhost:4444/ui/#/sessions) in the _Sessions_ section.
 
-
 ### Advanced setup - airgun development
+
 make robottelo env
 
 ```sh
@@ -235,15 +242,18 @@ git clone --origin upstream git@github.com:SatelliteQE/airgun.git
 ```
 
 In robottelo venv, remove the existing installation of airgun.
+
 ```sh
 uv pip uninstall airgun
 ```
 
 And install airgun in the [development mode](https://setuptools.pypa.io/en/latest/userguide/development_mode.html) - `-e, --editable`, passing the path to the airgun directory as an argument.
+
 ```sh
 uv pip install --editable ~/airgun
 ```
-> [!WARNING]  
+
+> [!WARNING]
 > Keep in mind that every time you run `pip install -r requirements.txt`, airgun is updated to the latest version, overriding the editable install.
 
 Let's do a simple patch in airgun, add `sleep` to give us more time to investigate what is on the Operating Systems page.
@@ -260,7 +270,7 @@ index 827c46a..2752044 100644
 +        import time
 +        time.sleep(200)
          return view.search(value)
- 
+
      def read(self, entity_name, widget_names=None):
 ```
 
@@ -293,13 +303,17 @@ Pre-commit hooks help ensure code quality and consistency before code is committ
    ```sh
    uv tool install pre-commit
    ```
+
 2. **Install Pre-Commit Hooks**
    Run the following command to install the hooks defined in the .pre-commit-config.yaml file:
+
    ```sh
    pre-commit install --install-hooks
    ```
+
 3. **Run Pre-Commit Manually**
    To check all files manually, run:
+
    ```sh
    pre-commit run --all-files
    ```
@@ -330,6 +344,7 @@ For example:
 ```sh
 ruff tests/
 ```
+
 This will lint all Python files in the tests/ directory.
 
 **Auto-Fixing with Ruff**
@@ -353,6 +368,7 @@ In rare cases, you may need to apply more aggressive fixes that could potentiall
 ```sh
 ruff check --fix --unsafe-fixes <file_or_directory>
 ```
+
 > [!WARNING]
 > Use this option cautiously, as it can apply changes that might impact the functionality of your code.
 
