@@ -18,6 +18,9 @@
   - [Writing and Organizing Code](#writing-and-organizing-code)
     - [Helper Functions](#helper-functions)
     - [Using Fixtures](#using-fixtures)
+      - [When to Prefer Fixtures](#when-to-prefer-fixtures)
+      - [When Not to Prefer Fixtures](#when-not-to-prefer-fixtures)
+      - [Additional Considerations](#additional-considerations)
     - [Using Constants](#using-constants)
     - [Packages and Modules](#packages-and-modules)
   - [Finalizers](#finalizers)
@@ -122,16 +125,34 @@ Based on the importance or severity of the issue being tested.
 ### Helper Functions
 
 - **Isolation and Encapsulation**: Create helper functions to isolate shared
-- logic and encapsulate complex operations.
+  logic and encapsulate complex operations.
+
+- **Implementing Helper Functions Needed by Fixtures**: Place reusable
+  functions in the `utils` module. If the function is not reusable, keep it
+  within the fixture's module.
+
+- **Preferred User Interface for Cross-Interface Helpers**: API helpers
+  are preferred. Use CLI or UI helpers only if necessary.
+
+- **Utility Helpers Placement**: If utility helpers do not fit into existing
+  modules, add them to `robottelo/utils/__init__.py`.
+
+- **Upgrade Scenario Helpers**: Follow the same rules as for other helpers.
+  Place them where they logically fit within the structure.
+
+- **Handling Duplicate Helper Methods**: Consider merging duplicate helper
+  methods with optional parameters if feasible. If there are distinct CLI/API
+  requirements, keep them separate.
+
 - **Organizing Helpers**:
   - Use `api_factory.py`, `cli_factory.py`, and `ui_factory.py` for helpers
-related to API, CLI, and UI operations, respectively.
+    related to API, CLI, and UI operations, respectively.
   - For helpers that operate across all interfaces (API/CLI/UI), prefer
-API-based helpers.
+    API-based helpers.
   - Place helpers in mixin classes for functionality extending Satellite,
-Capsule, and Host classes.
+    Capsule, and Host classes.
   - Add general-purpose helpers that don't operate on hosts to the `utils`
-package.
+    package.
 
 ### Using Fixtures
 
@@ -142,6 +163,38 @@ subdirectories.
 new fixture, check for similar or existing ones.
 - **Scope and Dependency**: Choose fixtures when caching based on scope,
 dependency on other fixtures, or when setup/teardown is required.
+
+When should I prefer/not prefer fixtures over helper functions?
+
+#### When to Prefer Fixtures
+
+1. **Setup and Teardown**: Use fixtures when you need to set up some state
+   before tests run and clean it up afterward.
+2. **Reusability**: Fixtures are ideal when the same setup is required across
+   multiple test cases.
+3. **Consistency**: They help ensure that tests run in a consistent environment.
+4. **Performance**: Fixtures can improve performance by avoiding repetitive
+   setup code in each test.
+
+#### When Not to Prefer Fixtures
+
+1. **Simplicity**: If the setup is simple and only used in a single
+   test, a helper function might be more straightforward.
+2. **Readability**: Helper functions can sometimes make tests easier
+   to read and understand, especially for new contributors.
+3. **Flexibility**: Helper functions can be more flexible for tests that
+   require slightly different setups.
+4. **Isolation**: If tests need to be isolated and independent, helper
+   functions might be preferable to avoid shared state.
+
+#### Additional Considerations
+
+- **Maintenance**: Consider the maintenance overhead. Fixtures can become
+  complex and harder to manage if not used carefully.
+- **Debugging**: Helper functions can make debugging easier since the setup
+  code is closer to the test code.
+- **Global Fixtures**: Use the `pytest_fixtures` package for global
+  fixtures, choosing `core` for framework-level or `component` for component-specific fixtures.
 
 ### Using Constants
 
@@ -189,25 +242,6 @@ necessary information is included.
 
 ## FAQs
 
-***When should I prefer/not prefer fixtures over helper functions?***
-
-- Fixtures are preferred when caching based on scope, having dependencies, or
-requiring setup/teardown.
-
-***Where should I implement a global fixture?***
-
-- Use the `pytest_fixtures` package, choosing `core` for framework-level or
-`component` for component-specific fixtures.
-
-***Where should I implement helper functions needed by fixtures?***
-
-- Place reusable functions in `utils`, or keep them in the fixture's module if
-they aren't reusable.
-
-***Preferred user interface for cross-interface helpers?***
-
-- API helpers are preferred. Use CLI/UI only if necessary.
-
 ***Where should a property/method describing Satellite/Capsule/Host be added?***
 
 - Add properties/methods to the `Satellite`, `Capsule`, or `ContentHost`
@@ -221,20 +255,6 @@ classes.
 
 - Prefer host object methods when they depend on existing host methods or
 attributes.
-
-***Where should utility helpers that don't fit in existing modules be placed?***
-
-- Add them to `robottelo/utils/__init__.py`.
-
-***Where to place upgrade scenario helpers?***
-
-- Follow the same rules as for other helpers. Place them where they logically
-fit within the structure.
-
-***What to do with duplicate helper methods?***
-
-- Consider merging them with optional parameters if feasible. If distinct
-CLI/API requirements exist, keep them separate.
 
 ---
 
