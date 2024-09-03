@@ -17,35 +17,35 @@ Welcome to the robottelo wiki! This wiki serves as the central hub for all docum
 
 ## Getting Started
 
-If you're new to Robottelo, start with our [Setup Guide](Robottelo-Setup.md) to get up and running quickly.
+If you're new to Robottelo, start with our [Setup Guide](Robottelo-Setup) to get up and running quickly.
 
 ## Contributing
 
-Learn how to contribute to Robottelo by reading our [Contributing Guidelines](Robottelo-Contributing-Guidelines.md). This document covers everything from setting up your development environment to submitting pull requests.
+Learn how to contribute to Robottelo by reading our [Contributing Guidelines](Robottelo-Contributing-Guidelines). This document covers everything from setting up your development environment to submitting pull requests.
 
 ## Code Reviews
 
-Understand the code review process by visiting the [Reviewers Guide](Robottelo-Reviewers-Guide.md). This guide explains the key components of the GitHub review process and provides best practices for reviewers.
+Understand the code review process by visiting the [Reviewers Guide](Robottelo-Reviewers-Guide). This guide explains the key components of the GitHub review process and provides best practices for reviewers.
 
 ## Pull Request Testing (PRT) Process
 
-Get detailed information about the PRT process in the [PRT Process Wiki](Robottelo-Pull-Request-Testing-(PRT)-Process.md). This document includes FAQs, step-by-step instructions, and examples to help you run tests on specific environments or configurations.
+Get detailed information about the PRT process in the [PRT Process Wiki](Robottelo-Pull-Request-Testing-(PRT)-Process). This document includes FAQs, step-by-step instructions, and examples to help you run tests on specific environments or configurations.
 
 ## Best Practices
 
-Follow our [Helpers Best Practices Guide](Helpers-Best-Practices-‐-Guide.md) to ensure your contributions adhere to the project's standards.
+Follow our [Helpers Best Practices Guide](Helpers-Best-Practices-‐-Guide) to ensure your contributions adhere to the project's standards.
 
 ## Setup Guide
 
-For detailed setup instructions, refer to the [Setup Guide](Robottelo-Setup.md). This guide includes steps for setting up a Python virtual environment, installing pre-commit hooks, and more.
+For detailed setup instructions, refer to the [Setup Guide](Robottelo-Setup). This guide includes steps for setting up a Python virtual environment, installing pre-commit hooks, and more.
 
 ## Test Case Naming Conventions
 
-Adhere to our [Test Case Naming Conventions](Test-Case-Naming-Conventions.md) to maintain consistency and clarity in test case names.
+Adhere to our [Test Case Naming Conventions](Test-Case-Naming-Conventions) to maintain consistency and clarity in test case names.
 
 ## Additional Resources
 
-- [Working with Git](Working-With-git.rest)
+- [Working with Git](Working-With-git)
 
 Feel free to explore the wiki and contribute to the documentation. If you have any questions or need further assistance, don't hesitate to reach out to the team.
 

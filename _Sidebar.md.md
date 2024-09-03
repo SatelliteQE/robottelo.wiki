@@ -3,13 +3,12 @@
 ## Table of Contents
 
 - [Home](Home)
-- [Getting Started](robottelo-quick-start-vladimir.md)
-- [Contributing](Robottelo-Contributing-Guidelines.md)
-- [Code Reviews](Robottelo-Reviewers-Guide.md)
-- [Pull Request Testing (PRT) Process](Robottelo-Pull-Request-Testing-(PRT)-Process.md)
-- [Best Practices](Helpers-Best-Practices-‐-Guide.md)
-- [Setup Guide](Robottelo-Setup.md)
-- [Test Case Naming Conventions](Test-Case-Naming-Conventions.md)
+- [Contributing](Robottelo-Contributing-Guidelines)
+- [Code Reviews](Robottelo-Reviewers-Guide)
+- [Pull Request Testing (PRT) Process](Robottelo-Pull-Request-Testing-(PRT)-Process)
+- [Best Practices](Helpers-Best-Practices-‐-Guide)
+- [Setup Guide](Robottelo-Setup)
+- [Test Case Naming Conventions](Test-Case-Naming-Conventions)
 - [Additional Resources](#additional-resources)
 
 ## Additional Resources
