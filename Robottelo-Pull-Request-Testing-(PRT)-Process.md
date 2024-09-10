@@ -24,7 +24,7 @@ Welcome to the official wiki for the **Robottelo** project's Pull Request Testin
   - [Example 10: Running tests against upstream PRs with specific RHEL version ](#example-10-running-tests-against-upstream-prs-with-specific-rhel-version)
   - [Example 11: Running Tests with ipv6 environment](#example-11-running-tests-with-ipv6-environment)
 
-
+- [Note](#note)
 - [FAQ](#faq)
 
 
@@ -235,7 +235,8 @@ pytest: tests/foreman/ui/test_sync.py -k 'test_positive_sync_custom_repo'
 network_type: ipv6
 ```
 
-Please note:
+
+### Note:
 * Upstream PRT can only run against the master branch
 * You may only specify repositories that have packit builds. If you are unsure look at the PR you want to build with and look for a CI check that says `rpm-build:rhel-8-x86_64`.
 * You can only specify one PR number per repo. If you need multiple PRs from the same repo, ask the author to create a PR with the other PRs rebased onto it.
