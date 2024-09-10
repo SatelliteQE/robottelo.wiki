@@ -22,6 +22,7 @@ Welcome to the official wiki for the **Robottelo** project's Pull Request Testin
   - [Example 8: Running tests using specific fixtures from PRT](#example-8-prt-running-tests-using-specific-fixture)
   - [Example 9: Running tests against upstream PRs](#example-9-running-tests-against-upstream-prs)
   - [Example 10: Running tests against upstream PRs with specific RHEL version ](#example-10-running-tests-against-upstream-prs-with-specific-rhel-version)
+  - [Example 11: Running Tests with ipv6 environment](#example-11-running-tests-with-ipv6-environment)
 
 
 - [FAQ](#faq)
@@ -224,6 +225,15 @@ Katello:
     katello: 10977
 ```
 
+### Example 11: Running Tests with ipv6 environment
+
+To initiate automated testing for this pull request on an ipv6 environment. 
+
+```yaml
+trigger: test-robottelo
+pytest: tests/foreman/ui/test_sync.py -k 'test_positive_sync_custom_repo'
+network_type: ipv6
+```
 
 Please note:
 * Upstream PRT can only run against the master branch
