@@ -104,6 +104,9 @@ a particular Jira issue.
 - **:customerscenario:** `true` Use if the test covers
 a bug linked to a customer case.
 
+> [!NOTE]
+> SAT-12345 and SAT-67890 are examples. Please make sure that the keyword value references the correct Jira project and issue number.
+
 #### Inherited or Test-Specific Keywords
 
 - **:CaseAutomation:** `{Automated|NotAutomated|ManualOnly}`
