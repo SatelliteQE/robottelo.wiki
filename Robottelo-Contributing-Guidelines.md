@@ -26,7 +26,7 @@
   - [Finalizers](#finalizers)
   - [Logging Guidelines](#logging-guidelines)
   - [Pull Request Guidelines](#pull-request-guidelines)
-  - [Pull Request Testing](pull-request-testing)
+  - [Pull Request Testing](#pull-request-testing)
   - [FAQs](#faqs)
 
 ---
