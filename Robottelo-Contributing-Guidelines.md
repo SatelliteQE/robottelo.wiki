@@ -26,6 +26,7 @@
   - [Finalizers](#finalizers)
   - [Logging Guidelines](#logging-guidelines)
   - [Pull Request Guidelines](#pull-request-guidelines)
+  - [Pull Request Testing](pull-request-testing)
   - [FAQs](#faqs)
 
 ---
@@ -239,6 +240,18 @@ provided template. Include as much context as possible to facilitate the review
 process.
 - **Use the PR Template**: Follow the project's PR template to ensure all
 necessary information is included.
+
+## Pull Request Testing
+
+After submitting a Pull Request (PR), the automated testing process known as **PR Testing (PRT)** is initiated. This process ensures that the PR undergoes rigorous testing before being merged.
+
+To initiate PRT for your pull request:
+
+1. **PRT Comment Initiation**: Add a comment in the PR containing the trigger statement "trigger": "test-robottelo". This statement triggers the Jenkins job to run automated tests.
+2. **Specify Test Details**: You may include any specific test configurations or test suites to be executed in the comment.
+3. **Automated Testing**: Once triggered, Jenkins will run the specified tests as part of the CI/CD pipeline, and results will be reported directly on the PR page via GitHub's status API.
+
+For detailed instructions on how the PRT process works, refer to the [PRT wiki page](Robottelo-Pull-Request-Testing-(PRT)-Process).
 
 ## FAQs
 
