@@ -38,6 +38,8 @@ for contributing to the project, including best practices for writing and
 organizing tests, managing helper functions, code structure, and guidelines for
 pull requests.
 
+Before contributing, please ensure your development environment is set up correctly by following the [Robottelo Setup Guide](Robottelo-Setup).
+
 The goal is to ensure contributors can efficiently locate existing helpers, add
 new ones in the right place, and maintain consistency across the project.
 
