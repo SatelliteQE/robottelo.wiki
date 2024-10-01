@@ -26,6 +26,7 @@
   - [Finalizers](#finalizers)
   - [Logging Guidelines](#logging-guidelines)
   - [Pull Request Guidelines](#pull-request-guidelines)
+    - [Label Overview](#label-overview)
   - [Pull Request Testing](#pull-request-testing)
   - [FAQs](#faqs)
 
@@ -245,6 +246,18 @@ provided template. Include as much context as possible to facilitate the review
 process.
 - **Use the PR Template**: Follow the project's PR template to ensure all
 necessary information is included.
+
+### Label Overview
+
+The Robottelo repository uses a variety of labels to help categorize and manage pull requests (PRs) and issues efficiently. The complete list of labels is available [here](https://github.com/SatelliteQE/robottelo/labels). Below are some of the most important labels contributors should be aware of:
+
+    **CherryPick** and **No-CherryPick**: This label indicates that the PR requires a cherry-pick (backport) to previous branches. If this label is present, maintainers will create a cherry-pick for the specified branches. The contributor must use additional branch-specific labels to indicate which branches need the backport. If backporting the patch is not desired, `No-CherryPick` should be assigned to the PR.
+
+    Branch Labels (6.14.z, 6.15.z, 6.16.z, etc.): These labels specify the target branch for the cherry-pick, corresponding with the Satellite version. Contributors should apply these labels based on the branches to which they wish to backport their changes.
+
+    AutoMerge_Cherry_Picked: This label is applied to indicate that the backport PR(s) will be automatically merged if all checks pass successfully.
+
+Using these labels properly helps maintainers understand your PR's purpose and handle the backporting smoothly. Before creating a new PR, always check for existing labels and apply the right ones to make the review and integration easier.
 
 ## Pull Request Testing
 
