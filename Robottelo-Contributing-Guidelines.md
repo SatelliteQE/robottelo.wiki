@@ -247,6 +247,8 @@ process.
 - **Use the PR Template**: Follow the project's PR template to ensure all
 necessary information is included.
 
+For more information on how your pull request will be reviewed, as well as the approval and merging process, please refer to the [Reviewers Guide](Robottelo-Reviewers-Guide). Understanding the review workflow can help you align your submissions to ensure a smoother integration.
+
 ### Label Overview
 
 The Robottelo repository uses a variety of labels to help categorize and manage pull requests (PRs) and issues efficiently. The complete list of labels is available [here](https://github.com/SatelliteQE/robottelo/labels). Below are some of the most important labels contributors should be aware of:
