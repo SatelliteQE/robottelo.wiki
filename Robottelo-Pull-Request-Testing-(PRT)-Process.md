@@ -285,6 +285,21 @@ A: The PRT process includes a 5-minute delay before it starts picking up your pu
 
 **Queue Management**: The delay helps manage the testing queue efficiently. By introducing a brief delay, the system can avoid processing multiple pull requests simultaneously, which could lead to resource contention and slow down the testing process.
 
-This intentional delay is a part of the normal PRT workflow and is designed to ensure that your pull request testing runs smoothly and without interruptions.
+This intentional delay is a part of the normal PRT workflow and is designed to ensure your pull request testing runs smoothly and without interruptions.
+
+**Q: How do we determine the RHEL version for running PRT jobs based on the Satellite version or branch?**
+
+A: We use a support matrix to determine which RHEL versions are compatible with a given Satellite version or branch. However, you can override this behavior by specifying a `deploy_rhel_version` in the PRT comment to select a different RHEL version.
+
+#### RHEL Version Selection Table for PRT Jobs
+
+| **Satellite Version/Branch** | **Supported RHEL Versions** | **Default RHEL Version for PRT Jobs** |
+|------------------------------|-----------------------------|---------------------------------------|
+| 6.13                         | rhel8                       | rhel8                                 |
+| 6.14                         | rhel8                       | rhel8                                 |
+| 6.15                         | rhel8                       | rhel8                                 |
+| 6.16                         | rhel8, rhel9                | rhel9                                 |
+| stream                       | rhel9                       | rhel9                                 |
+
 
 Feel free to modify these FAQ entries to fit your project's specific context and add any additional questions that you think would be relevant to your users.
