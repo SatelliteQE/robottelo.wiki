@@ -289,9 +289,9 @@ This intentional delay is a part of the normal PRT workflow and is designed to e
 
 **Q: How do we determine the RHEL version for running PRT jobs based on the Satellite version or branch?**
 
-A: We use a support matrix to determine which RHEL versions are compatible with a given Satellite version or branch. However, you can override this behavior by specifying a `deploy_rhel_version` in the PRT comment to select a different RHEL version.
+A: We use a support matrix to determine which RHEL versions are used to install the Satellite version or branch. However, you can override this behaviour by specifying a `deploy_rhel_version` in the PRT comment to select a different RHEL version.
 
-#### RHEL Version Selection Table for PRT Jobs
+#### Satellite RHEL Version Selection Table for PRT Jobs
 
 | **Satellite Version/Branch** | **Supported RHEL Versions** | **Default RHEL Version for PRT Jobs** |
 |------------------------------|-----------------------------|---------------------------------------|
