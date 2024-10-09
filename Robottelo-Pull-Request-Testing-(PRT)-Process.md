@@ -42,7 +42,7 @@ A contributor creates a pull request from their forked repository to the main Ro
 
 The PRT process is initiated by the PR author, who writes a PRT comment in the PR. This comment should include:
 
-   - **Trigger Statement**: The comment should contain a trigger statement such as `"trigger": "test-robottelo"`. This statement is essential for the Jenkins job to identify the request for automated testing.
+   - **Trigger Statement**: The comment should contain a trigger statement such as `trigger: test-robottelo`. This statement is essential for the Jenkins job to identify the request for automated testing.
 
    - **Test Details**: The PR author specifies the details of the tests to be run for the project. This can include information about which tests should be executed and any specific test configurations.
 
@@ -70,7 +70,7 @@ Once the review is complete and all tests have passed, the results are reported 
 
 To initiate automated testing for this pull request, add the following comment:
 
-```"trigger": "test-robottelo"```
+```trigger: test-robottelo```
 
 This will trigger the PRT process, which will run the default test suite **(Sanity Test Suite)** for this **Robottelo**.
 
