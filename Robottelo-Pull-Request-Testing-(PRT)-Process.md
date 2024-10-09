@@ -79,13 +79,13 @@ This will trigger the PRT process, which will run the default test suite **(Sani
 
 If you want to run specific tests or use pytest options, you can provide the details in the PRT comment. For example:
 ```yaml
-"trigger": "test-robottelo"
-"pytest": "-k 'test_positive_create_with_auth_puppet_repo' tests/foreman/"
+trigger: test-robottelo
+pytest: -k 'test_positive_create_with_auth_puppet_repo' tests/foreman/
 ```
 To select and run multiple tests from a module, you can use the "or" keyword. You don't even need to provide the full test name in the pattern. For example:
 ```yaml
-"trigger": "test-robottelo"
-"pytest": "tests/foreman/cli/test_satellitesync.py -k 'version_custom_repo or library_custom_repo or repository_docker'"
+trigger: test-robottelo
+pytest: tests/foreman/cli/test_satellitesync.py -k 'version_custom_repo or library_custom_repo or repository_docker'
 ```
 would collect:
 ```
@@ -99,20 +99,20 @@ would collect:
 For pull requests related to Airgun, Nailgun, or Broker, you can specify additional details in the PRT comment. Here's an example:
 
 ```yaml
-"trigger": "test-robottelo"
-"pytest": "-k 'test_positive_create_with_auth_puppet_repo' tests/foreman/"
-"airgun": "458"
-"nailgun": "227"
-"broker": "282"
+trigger: test-robottelo
+pytest: -k 'test_positive_create_with_auth_puppet_repo' tests/foreman/
+airgun: 458
+nailgun: 227
+broker: 282
 ```
 
 ### Example 4: Running Tests for Provisioning Component
 
 To initiate automated testing for this pull request, including provisioning tests, add the following comment:
 ```yaml
-"trigger": "test-robottelo"
-"pytest": "tests/foreman/api/test_provisioning.py -k test_rhel_ipxe_provisioning"
-"provisioning": true
+trigger: test-robottelo
+pytest: tests/foreman/api/test_provisioning.py -k test_rhel_ipxe_provisioning
+provisioning: true
 ```
 
 This comment will trigger the PRT process, which will run the specified provisioning test using the provided pytest options.
@@ -122,10 +122,10 @@ This comment will trigger the PRT process, which will run the specified provisio
 
 To initiate automated testing for this pull request with custom inventory and pod size, add the following comment:
 ```yaml
-"trigger": "test-robottelo"
-"pytest": "-k 'test_positive_create_with_auth_puppet_repo' tests/foreman/"
-"inventory": "<invntory name>"
-"pod_resources_size": "large"
+trigger: test-robottelo
+pytest: -k 'test_positive_create_with_auth_puppet_repo' tests/foreman/
+inventory: <invntory name>
+pod_resources_size: large
 ```
 
 In this example:
