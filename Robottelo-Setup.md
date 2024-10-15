@@ -87,7 +87,10 @@ for more.
 Clone the upstream repository from GitHub and enter the robottelo directory.
 
 ```text
-git clone --origin upstream git@github.com:SatelliteQE/robottelo.git
+If you have SSH keys added to your account:
+  # git clone --origin upstream git@github.com:SatelliteQE/robottelo.git
+Else, the HTTP clone:
+  # git clone https://github.com/SatelliteQE/robottelo.git
 cd robottelo/
 ```
 
