@@ -1,4 +1,4 @@
-# Welcome to the Robottelo Wiki!!
+# Welcome to the Robottelo Wiki!
 
 Welcome to the robottelo wiki! This wiki serves as the central hub for all documentation related to the Robottelo project. Here, you will find guides, best practices, and detailed information to help you contribute to and use Robottelo effectively.
 
