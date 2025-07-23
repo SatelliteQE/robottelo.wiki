@@ -87,7 +87,7 @@ The handler uses predefined constants for status checking:
 
 **Note:**
 - To prevent accidental usage of this functionality, the user is required to perform both steps 2 and 3.
-- By default, the comment will be added on issues in "Review" and "Release Pending" state, but this could be overridden by setting issue_status in jira.conf.
+- By default, the comment will be added on issues in "Review" and "Release Pending" state, but this could be overridden by setting issue_status in jira.yaml.
 
 ## Configuration
 
