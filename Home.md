@@ -43,6 +43,10 @@ For detailed setup instructions, refer to the [Setup Guide](Robottelo-Setup). Th
 
 Adhere to our [Test Case Naming Conventions](Test-Case-Naming-Conventions) to maintain consistency and clarity in test case names.
 
+## Jira Issue Handler
+
+See [Jira Issue Handler](Jira-Issue-Handler) to understand core Jira Issue Handler functionalities, related doc fields and pytest options.
+
 ## Additional Resources
 
 - [Working with Git](Working-With-git)
