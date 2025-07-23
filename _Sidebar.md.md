@@ -7,6 +7,7 @@
 - [Pull Request Testing (PRT) Process](Robottelo-Pull-Request-Testing-(PRT)-Process)
 - [Best Practices](Helpers-Best-Practices-‐-Guide)
 - [Test Case Naming Conventions](Test-Case-Naming-Conventions)
+- [Jira Issue Handler](Jira‐Issue‐Handler)
 
 ## Additional Resources
 - [Working with Git](Working-With-git.rest)
