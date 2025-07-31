@@ -142,7 +142,7 @@ To initiate automated testing for this pull request on a specific environment an
 
 ```yaml
 trigger: test-robottelo
-pytest: tests/foreman/ui/test_sync.py -k 'test_positive_sync_custom_repo_yum'
+pytest: tests/foreman/ui/test_repository.py::test_positive_sync_custom_repo_yum
 env:
   ROBOTTELO_ui__record_video: true
 ```
@@ -231,7 +231,7 @@ To initiate automated testing for this pull request on an ipv6 environment.
 
 ```yaml
 trigger: test-robottelo
-pytest: tests/foreman/ui/test_sync.py -k 'test_positive_sync_custom_repo_yum'
+pytest: tests/foreman/ui/test_repository.py::test_positive_sync_custom_repo_yum
 network_type: ipv6
 ```
 
@@ -255,7 +255,7 @@ A: To initiate PRT for your pull request, add a PRT comment with the necessary c
 
 **Q: Can I specify which tests to run in my pull request?**
 
-A: Yes, you can specify which tests to run by including test details in your PRT comment. For example, you can use "pytest": "tests/foreman/ui/test_sync.py -k 'test_positive_sync_custom_repo_yum'" to specify the test file and test case.
+A: Yes, you can specify which tests to run by including test details in your PRT comment. For example, you can use "pytest": "tests/foreman/ui/test_repository.py -k 'test_positive_sync_custom_repo_yum'" to specify the test file and test case.
 
 **Q: Is it possible to adjust the test environment for my PRT?**
 
