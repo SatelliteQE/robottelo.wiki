@@ -10,4 +10,4 @@
 - [Jira Issue Handler](Jira‐Issue‐Handler)
 
 ## Additional Resources
-- [Working with Git](Working-With-git.rest)
+- [Working with Git](Working-With-git)
