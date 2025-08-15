@@ -8,6 +8,7 @@
     - [Install dependencies](#install-dependencies)
     - [Configuration](#configuration)
       - [Additional configuration](#additional-configuration)
+    - [Advanced setup - Git Worktrees for Multiple Satellite Versions](#advanced-setup---git-worktrees-for-multiple-satellite-versions)
     - [Run tests](#run-tests)
   - [UI testing setup](#ui-testing-setup)
     - [Advanced setup - airgun development](#advanced-setup---airgun-development)
@@ -195,6 +196,97 @@ be desired to not copy the template configuration files, but copy the existing
 one into `conf/`. Depending on what is desired, configuration can be also
 symbolically linked to robottelo's `conf/` directory and these settings can be
 overridden by `settings.local.yaml`.
+
+### Advanced setup - Git Worktrees for Multiple Satellite Versions
+
+For testing against multiple Satellite versions (6.15.z, 6.16.z, etc.), git worktrees provide an elegant solution to maintain separate environments without complex configuration management.
+
+#### Why Git Worktrees?
+
+- **Environment isolation**: Each satellite version gets its own dedicated workspace
+- **Clean configuration**: Separate `settings.local.yaml` per environment eliminates configuration conflicts
+- **Simple switching**: No need for version-based hostname switching logic in robottelo
+- **Proven workflow**: Uses standard git functionality without framework complexity
+
+#### Setting Up Git Worktrees
+
+1. **Create worktrees for each satellite version you need to test:**
+
+   ```sh
+   # From your main robottelo directory
+   git worktree add ../robottelo-6.15 6.15.z
+   git worktree add ../robottelo-6.16 6.16.z
+   ```
+
+2. **Set up dedicated virtual environments for each worktree:**
+
+   ```sh
+   # Create separate virtual environments
+   mkvirtualenv robottelo-6.15
+   mkvirtualenv robottelo-6.16
+   ```
+
+3. **Configure each worktree with its own settings:**
+
+   ```sh
+   # In robottelo-6.15 directory
+   cd ../robottelo-6.15
+   workon robottelo-6.15
+   uv pip install -r requirements.txt -r requirements-optional.txt
+
+   # Create environment-specific configuration
+   cp settings.sample.yaml settings.local.yaml
+   # Edit settings.local.yaml with 6.15-specific satellite hostnames
+   ```
+
+4. **Example `settings.local.yaml` for each environment:**
+
+   ```yaml
+   # robottelo-6.15/settings.local.yaml
+   dynaconf_merge: true
+   server:
+     hostnames: ['sat615-1.example.com', 'sat615-2.example.com']
+     ssh_username: root
+     ssh_password: your_password
+
+   # robottelo-6.16/settings.local.yaml
+   dynaconf_merge: true
+   server:
+     hostnames: ['sat616-1.example.com', 'sat616-2.example.com']
+     ssh_username: root
+     ssh_password: your_password
+   ```
+
+#### Daily Workflow
+
+Switch between environments easily:
+
+```sh
+# Test against Satellite 6.15
+cd ~/robottelo-6.15
+workon robottelo-6.15
+pytest tests/foreman/api/test_ping.py
+
+# Test against Satellite 6.16
+cd ~/robottelo-6.16
+workon robottelo-6.16
+pytest tests/foreman/api/test_ping.py
+```
+
+#### Managing Worktrees
+
+```sh
+# List all worktrees
+git worktree list
+
+# Remove a worktree when no longer needed
+git worktree remove ../robottelo-6.15
+git branch -d 6.15.z  # if you want to delete the branch too
+
+# Update worktrees with latest changes
+cd ../robottelo-6.16
+git pull origin 6.16.z
+```
 
 ### Run tests
 
