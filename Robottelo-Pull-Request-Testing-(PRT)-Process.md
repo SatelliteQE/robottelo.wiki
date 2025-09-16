@@ -166,7 +166,7 @@ To initiate automated testing for upgrade all tiers with specific configurations
 trigger: test-robottelo
 pytest: tests/foreman/api/test_product.py -k test_positive_create_with_name
 env:
-    ROBOTTELO_server__deploy_workflow: 'deploy-satellite-upgrade'
+    ROBOTTELO_server__deploy_workflows__product: 'deploy-satellite-upgrade'
     ROBOTTELO_server__deploy_arguments__deploy_rhel_version: '8'
     ROBOTTELO_server__deploy_arguments__deploy_sat_version: '6.14'
     ROBOTTELO_server__deploy_arguments__deploy_snap_version: 'ystream'
