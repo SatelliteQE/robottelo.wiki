@@ -1,56 +1,77 @@
-# Welcome to the Robottelo Wiki!
+# Robottelo wiki
 
-Welcome to the robottelo wiki! This wiki serves as the central hub for all documentation related to the Robottelo project. Here, you will find guides, best practices, and detailed information to help you contribute to and use Robottelo effectively.
+Robottelo is the SatelliteQE test suite for Red Hat Satellite and Foreman. The
+repository is primarily a pytest codebase with three main test interfaces:
 
-## Table of Contents
+- **API tests** in `tests/foreman/api/`
+- **CLI tests** in `tests/foreman/cli/`
+- **UI tests** in `tests/foreman/ui/`
 
-- [Welcome to the Robottelo Wiki!](#welcome-to-the-robottelo-wiki)
-  - [Table of Contents](#table-of-contents)
-  - [Getting Started](#getting-started)
-  - [Contributing](#contributing)
-  - [Code Reviews](#code-reviews)
-  - [Pull Request Testing (PRT) Process](#pull-request-testing-prt-process)
-  - [Best Practices](#best-practices)
-  - [Setup Guide](#setup-guide)
-  - [Test Case Naming Conventions](#test-case-naming-conventions)
-  - [Additional Resources](#additional-resources)
+It also contains:
 
-## Getting Started
+- **new upgrade scenarios** in `tests/new_upgrades/`
+- **framework/unit tests** in `tests/robottelo/`
+- **shared fixtures** in `pytest_fixtures/`
+- **pytest plugins** in `pytest_plugins/`
+- **framework and helpers** in `robottelo/`
 
-If you're new to Robottelo, start with our [Setup Guide](Robottelo-Setup) to get up and running quickly.
+## Start here
 
-## Contributing
+- [Setup Guide](Robottelo-Setup)
+- [Contributing Guidelines](Robottelo-Contributing-Guidelines)
+- [Pytest Markers](Pytest-Markers)
+- [Test Case Naming Conventions](Test-Case-Naming-Conventions)
+- [Jira Issue Handler](Jira-Issue-Handler)
 
-Learn how to contribute to Robottelo by reading our [Contributing Guidelines](Robottelo-Contributing-Guidelines). This document covers everything from setting up your development environment to submitting pull requests.
+## Which page should I read first?
 
-## Code Reviews
+- new contributor setting up a local environment: [Setup Guide](Robottelo-Setup)
+- contributor deciding where code or fixtures should live:
+  [Contributing Guidelines](Robottelo-Contributing-Guidelines)
+- test author deciding which marker to use: [Pytest Markers](Pytest-Markers)
+- author reviewing naming or docstring style:
+  [Test Case Naming Conventions](Test-Case-Naming-Conventions)
+- contributor touching issue-linked tests:
+  [Jira Issue Handler](Jira-Issue-Handler)
 
-Understand the code review process by visiting the [Reviewers Guide](Robottelo-Reviewers-Guide). This guide explains the key components of the GitHub review process and provides best practices for reviewers.
+## Contributor workflow highlights
 
-## Pull Request Testing (PRT) Process
+- Python requirement is defined in `pyproject.toml` and currently targets
+  **Python 3.12**.
+- Dependency installation is driven by `requirements.txt` and
+  `requirements-optional.txt`.
+- Linting and formatting use **ruff**.
+- Common validation entry points live in the `Makefile`, including
+  `make test-robottelo`, `make test-docstrings`, and `make docs`.
+- CI and repository automation are handled with **GitHub Actions** in
+  `.github/workflows/`.
 
-Get detailed information about the PRT process in the [PRT Process Wiki](Robottelo-Pull-Request-Testing-(PRT)-Process). This document includes FAQs, step-by-step instructions, and examples to help you run tests on specific environments or configurations.
+## Project layout
 
-## Best Practices
+### Tests
 
-Follow our [Helpers Best Practices Guide](Helpers-Best-Practices-‐-Guide) to ensure your contributions adhere to the project's standards.
+- `tests/foreman/`: functional tests grouped by interface and area
+- `tests/new_upgrades/`: SharedResource-based upgrade scenarios
+- `tests/upgrades/`: existing upgrade coverage
+- `tests/robottelo/`: internal framework tests
 
-## Setup Guide
+### Fixtures and plugins
 
-For detailed setup instructions, refer to the [Setup Guide](Robottelo-Setup). This guide includes steps for setting up a Python virtual environment, installing pre-commit hooks, and more.
+- `pytest_fixtures/core/`: framework-level fixtures such as Satellite and
+  content-host provisioning
+- `pytest_fixtures/component/`: reusable component fixtures
+- `pytest_plugins/`: collection, metadata, deselection, and infrastructure
+  behavior
 
-## Test Case Naming Conventions
+### Framework code
 
-Adhere to our [Test Case Naming Conventions](Test-Case-Naming-Conventions) to maintain consistency and clarity in test case names.
+- `robottelo/hosts.py`: Satellite, Capsule, and ContentHost abstractions
+- `robottelo/host_helpers/`: mixins and factories used by tests
+- `robottelo/utils/`: shared utilities and helpers
 
-## Jira Issue Handler
+## Additional references
 
-See [Jira Issue Handler](Jira-Issue-Handler) to understand core Jira Issue Handler functionalities, related doc fields and pytest options.
-
-## Additional Resources
-
+- [Helpers Best Practices Guide](Helpers-Best-Practices-‐-Guide)
+- [Reviewers Guide](Robottelo-Reviewers-Guide)
+- [Pull Request Testing (PRT) Process](Robottelo-Pull-Request-Testing-(PRT)-Process)
 - [Working with Git](Working-With-git)
-
-Feel free to explore the wiki and contribute to the documentation. If you have any questions or need further assistance, don't hesitate to reach out to the team.
-
-Happy coding!

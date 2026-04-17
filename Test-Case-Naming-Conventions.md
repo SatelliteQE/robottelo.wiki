@@ -1,122 +1,116 @@
-# Objective
+# Test case naming conventions
 
-Propose a standard nomenclature process for naming test cases
+Robottelo test names should make the expected behavior obvious from the module
+and function name alone.
 
-## Entities Abbreviations
+## File names
 
-| Entity | Singular | Plural |
-| ------ | -------- | ------ |
-| Content View | cv | cvs |
-| Content View Filter | cvf | cvfs |
-| Content View Version | cvv | cvvs |
-| Repository | repo | repos |
-| Organization | org | orgs |
-| User | user | users |
-| Location | loc | locs |
-| Activation Key | ak | aks |
-| Content Host | chost | chosts |
-| Operating System | os | oses |
-| Architecture | arch | arches |
-| Host | host | hosts |
-| Lifecycle Environment | lce | lces |
-| Environment (puppet) | env | envs |
-| GPG Key | gpg | gpgs |
-| Partition Table | ptable | ptables |
-| Provisioning Template | template | templates |
-| Host Group | hostgroup | hostgroups |
-| Compute Resource | compresource | compresources |
-| Capsule | capsule | capsules |
-| Domain | domain | domains |
-| Subnet | subnet | subnets |
-| Realm | realm | realms |
-| Compute Profile | profile | profiles |
-| Installation Media | media | medium |
-| Registry | registry | registries |
-| Product | product | products |
+Test modules follow:
 
-## Examples
+```text
+test_<feature>.py
+```
 
-* test_
-  * positive_
-  * negative_
-    * create_
-      * composite
-    * update_
-      * description
-    * delete_
-    * search_
-    * add_
-      * repo
-      * cv
-      * repos
-      * cvs
-      * puppet_module
-      * filter
-      * component
-    * remove_
-      * repo
-      * cv
-      * repos
-      * cvs
-      * filter
-    * clone_
-    * synchronize_
-    * promote_
-      * with_
-        * rh content
-        * custom content
-      * by_
-        * name
-        * description
-        * label
-    * set_
-    * end_to_end
+Examples:
 
-## Concrete Examples
+- `test_activationkey.py`
+- `test_repository.py`
+- `test_install_foremanctl.py`
 
-### For Organizations
+## Test function naming
 
-* def test_positive_create_with_name
-* def test_positive_create_with_description
-* def test_positive_create_with_label
-* def test_positive_delete_by_name (UI)
-* def test_positive_delete_by_id (CLI)
-* def test_positive_update_name
-* def test_positive_add_location
-* def test_positive_remove_location
+The most common patterns in the repository are:
 
-### For Products
+| Pattern | Use for |
+| --- | --- |
+| `test_positive_<action>_<entity>` | expected success path |
+| `test_negative_<action>_<entity>` | expected failure or validation path |
+| `test_post_<action>_<entity>` | post-upgrade verification |
 
-* def test_positive_create_with_name
-* def test_positive_add_{yum,puppet,doker}_repo
-* def test_positive_add_{yum,puppet,doker}_repos
+Examples:
 
-### For Repositories
+- `test_positive_create_with_name`
+- `test_negative_create_with_invalid_name`
+- `test_positive_check_installer_hammer_ping`
+- `test_post_upgrade_fdi_version`
 
-* def test_positive_create_with_name
-* def test_positive_create_{yum,puppet,doker}
-* def test_positive_synchronize_{yum,puppet,doker}
+## Why the naming pattern matters
 
-### For Content Views
+These names are not only for style. Consistent naming makes it much easier to:
 
-* def test_positive_create_with_name
-* def test_positive_create_with_{yum,puppet,docker} (**@tier2** for **UI** only!)
-* def test_positive_create_composite_with_name
-* def test_positive_add_{yum,puppet,docker}
-* def test_positive_remove_{yum,puppet,docker}
-* def test_positive_publish_{once,multiple}
-* def test_positive_promote_{once,multiple}
+- scan large modules quickly
+- understand the expected outcome before reading the body
+- spot duplicate or overlapping tests
+- filter mentally between happy-path, negative, and upgrade coverage
 
-### For Locations
+## Naming guidance
 
-* def test_positive_create_with_users
-* def test_positive_add_users
-* def test_positive_update_users
+- Put the **behavior** first, not the implementation detail.
+- Prefer clear entity names over abbreviations unless the abbreviation is
+  already common in the codebase.
+- Add suffixes such as `with_<condition>`, `by_<selector>`, or `using_<path>`
+  when they improve clarity.
+- Keep names stable unless the test intent materially changes.
 
-### For Hosts
+### Good examples
 
-* def test_positive_update_domain
+- `test_positive_create_with_name`
+- `test_negative_create_with_invalid_name`
+- `test_positive_delete_by_id`
 
-### For tests that verify a Bugzilla or Redmine issue
+### Less helpful examples
 
-* def test_verify_{bugzilla,redmine}_xxxx
+- `test_create_1`
+- `test_foo`
+- `test_ui_case`
+
+Those names hide the outcome or the behavior that matters.
+
+## Common abbreviations used in test names
+
+| Entity | Common abbreviation |
+| --- | --- |
+| Activation Key | `ak` |
+| Content View | `cv` |
+| Content View Filter | `cvf` |
+| Content View Version | `cvv` |
+| Lifecycle Environment | `lce` |
+| Organization | `org` |
+| Repository | `repo` |
+| Content Host | `chost` |
+
+Use abbreviations sparingly. If the expanded form is clearer, prefer the full
+name.
+
+## Pattern ideas from existing conventions
+
+Common naming fragments that read well in Robottelo:
+
+- `create_with_<value>`
+- `update_<field>`
+- `delete_by_<selector>`
+- `add_<association>`
+- `remove_<association>`
+- `search_by_<field>`
+- `promote_with_<condition>`
+
+These are guidelines, not a rigid grammar. Clarity matters more than forcing a
+template that reads awkwardly.
+
+## Docstring metadata still matters
+
+The function name is only part of the test identity. Functional tests should
+also include the required testimony-style docstring metadata, especially
+`:id:`, `:steps:`, and `:expectedresults:`.
+
+## FAQ
+
+### Should I rename a test just because I refactored the implementation?
+
+Usually no. Rename it when the intent, expected behavior, or coverage focus
+changed, not just because the internals changed.
+
+### When is an abbreviation acceptable?
+
+When it is already common and readable in the repo, such as `ak`, `cv`, `repo`,
+or `lce`. If the abbreviation makes the test harder to scan, spell it out.

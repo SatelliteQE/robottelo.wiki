@@ -1,474 +1,325 @@
-# How to setup Robottelo
+# Robottelo setup
 
-- [How to setup Robottelo](#how-to-setup-robottelo)
-  - [Install system dependencies](#install-system-dependencies)
-  - [Set up Python Virtual Environment](#set-up-python-virtual-environment)
-    - [Create a virtual environment](#create-a-virtual-environment)
-    - [Clone the repository](#clone-the-repository)
-    - [Install dependencies](#install-dependencies)
-    - [Configuration](#configuration)
-      - [Additional configuration](#additional-configuration)
-    - [Advanced setup - Git Worktrees for Multiple Satellite Versions](#advanced-setup---git-worktrees-for-multiple-satellite-versions)
-    - [Run tests](#run-tests)
-  - [UI testing setup](#ui-testing-setup)
-    - [Advanced setup - airgun development](#advanced-setup---airgun-development)
-  - [Developer Setup](#developer-setup)
-    - [Install Pre-Commit Hooks](#install-pre-commit-hooks)
-      - [Steps to Set Up Pre-Commit Hooks](#steps-to-set-up-pre-commit-hooks)
-    - [Code Linting with Ruff](#code-linting-with-ruff)
-      - [Using Ruff](#using-ruff)
+This guide describes the current local setup flow for the repository, including
+the configuration and workflow choices most contributors need in practice.
 
-## Install system dependencies
+## What you are setting up
 
-```text
-dnf -y install gcc python3-devel libxml2-devel
+Robottelo is a pytest-based functional test suite for Red Hat Satellite and
+Foreman. In practice, a working local setup usually needs more than a Python
+environment:
+
+- Python and the repo dependencies
+- broker configuration for provisioning or remote execution
+- Robottelo configuration in `conf/` and `settings.local.yaml`
+- access to a Satellite/Foreman environment or inventory your team already uses
+
+If you only want to work on framework code or docs, you can get away with a
+lighter setup. If you want to run functional tests, assume you will need broker
+and environment-specific configuration.
+
+## Prerequisites
+
+- Linux environment
+- Python **3.12**
+- Git
+- system packages needed to build Python dependencies
+
+On Fedora/RHEL, the minimal system packages are:
+
+```sh
+sudo dnf install -y gcc python3-devel libxml2-devel
 ```
 
-## Set up Python Virtual Environment
+## Clone the repository
 
-To ensure a clean and isolated environment for robottelo, it's highly
-recommended to use a Python virtual environment (venv).
-This prevents conflicts with system-wide Python packages and allows you
-to manage project dependencies independently.
+For most contributors, the cleanest starting point is:
 
-There are multiple tools that you can use to create venv with.
-For example [uv](https://docs.astral.sh/uv/pip/environments/),
-[virtualenvwrapper](https://virtualenvwrapper.readthedocs.io/en/latest/command_ref.html#managing-environments),
-[venv](https://docs.python.org/3/library/venv.html), and many more.
-
-### Create a virtual environment
-
-Use tool of your choice to create a venv. This guide demonstrates how to set
-it up using `virtualenvwrapper`.
-
-Install (Fedora/RHEL)
-
-```text
-dnf install python-virtualenvwrapper
-# or using pip
-pip install virtualenvwrapper
+```sh
+git clone https://github.com/SatelliteQE/robottelo.git
+cd robottelo
 ```
 
-or install it [using brew](https://formulae.brew.sh/formula/virtualenvwrapper)
-if you use MacOS
+If you work from a fork, add your fork as `origin` and keep the main project as
+`upstream`.
 
-```text
-brew install virtualenvwrapper
-```
+Example:
 
-Reload shell to get access to `virtualenvwrapper` scripts or run
-
-```text
-source /etc/profile
-```
-
-Create and activate the venv
-
-```text
-mkvirtualenv robottelo
-```
-
-After running the command, new directory containing the virtual environment
-gets created in `$HOME/.virtualenvs`. This is where `virtualenvwrapper`
-stores venvs.
-
-Essential `virtualenvwrapper` commands for venv management are:
-
-- `mkvirtualenv` to create the venv
-- `workon <venv-name>`
-to activate the venv or to show what venv is currently activated
-- `rmvirtualenv` to remove the virtualenv.
-- `lsvirtualenv` list all virtual environments
-  See [the documentation](
-https://virtualenvwrapper.readthedocs.io/en/latest/command_ref.html)
-for more.
-
-### Clone the repository
-
-Clone the upstream repository from GitHub and enter the robottelo directory.
-
-```text
-If you have SSH keys added to your account:
-  # git clone --origin upstream git@github.com:SatelliteQE/robottelo.git
-Else, the HTTP clone:
-  # git clone https://github.com/SatelliteQE/robottelo.git
-cd robottelo/
-```
-
-Optional: Fork the repository if you haven't done already and
-add it as a remote.
-
-```text
+```sh
+git remote rename origin upstream
 git remote add origin git@github.com:<your-github-username>/robottelo.git
 ```
 
-### Install dependencies
->
-> [!TIP]
-> Optional: Install [uv](https://github.com/astral-sh/uv) package manager which
-> is blazingly fast - [10-100x faster](
-> https://github.com/astral-sh/uv/blob/main/BENCHMARKS.md) than `pip`.
->
-> ```text
-> pip install uv
-> ```
+This makes it easier to keep your branch synced with the main repository while
+pushing your work to your fork.
 
-Install requirements. If you do not want to use `uv`, start the command with
-`pip`. Make sure the virtual environment is activated.
+## Create a virtual environment
 
-```text
+Using a virtual environment is strongly recommended. It keeps Robottelo’s
+dependencies isolated from your system Python and from other projects.
+
+Use your preferred tool. `venv`, `virtualenvwrapper`, and `uv` all work.
+
+### Option 1: `venv`
+
+```sh
+python3.12 -m venv .venv
+source .venv/bin/activate
+```
+
+### Option 2: `virtualenvwrapper`
+
+```sh
+mkvirtualenv robottelo
+workon robottelo
+```
+
+Common `virtualenvwrapper` commands:
+
+- `mkvirtualenv <name>` creates a venv
+- `workon <name>` activates it
+- `rmvirtualenv <name>` removes it
+- `lsvirtualenv` lists existing environments
+
+### Option 3: `uv`
+
+If you already use `uv`, it works well here too. The main benefit is faster
+dependency installation.
+
+## Install dependencies
+
+The repository keeps runtime dependencies in `requirements.txt` and developer
+tooling in `requirements-optional.txt`.
+
+With `uv`:
+
+```sh
 uv pip install -r requirements.txt -r requirements-optional.txt
 ```
 
-Robottelo is using broker to perform remote execution on the remote hosts.
-First, we need to ensure that `broker_settings.yaml` exists and contains the
-correct credentials for remote execution. To do that, run `broker --version` to
-generate it and to display the path where the config file is stored. Once the
-config file is obtained, an editor is opened.
+With `pip`:
 
-```text
-broker --version
-Broker settings file not found at /home/franta/.broker/broker_settings.yaml.
-Get example file from
-https://raw.githubusercontent.com/SatelliteQE/broker/master/broker_settings.yaml.example?
-https://raw.githubusercontent.com/SatelliteQE/broker/master/broker_settings.yaml.example
-(y, n) [y]:
-Downloading example file from:
-https://raw.githubusercontent.com/SatelliteQE/broker/master/broker_settings.yaml.example
-Version: 0.5.3
-Broker Directory: /home/franta/.broker
-Settings File: /home/franta/.broker/broker_settings.yaml
-Inventory File: /home/franta/.broker/inventory.yaml
-Log File: /home/franta/.broker/logs/broker.log
+```sh
+pip install -r requirements.txt -r requirements-optional.txt
 ```
 
-That let's you modify the settings. It is recommended to change the following
-settings to have remote execution set up correctly.
+### Why install both files?
+
+- `requirements.txt` gives you the runtime and test dependencies
+- `requirements-optional.txt` gives you contributor tooling such as `ruff`,
+  `pre-commit`, `pytest-cov`, `sphinx`, and `manage`
+
+If you only need the leanest possible environment, you can skip the optional
+file at first, but most contributors end up needing it.
+
+## Bootstrap broker configuration
+
+Robottelo relies on **broker** for provisioning test infrastructure and for
+working with remote hosts.
+
+Depending on your installed broker version, one of these commands is typically
+used to initialize its config:
+
+```sh
+broker config init
+```
+
+or, on older workflows:
+
+```sh
+broker --version
+```
+
+The important outcome is that broker creates its settings and inventory files so
+you can edit them.
+
+Typical values you may need to review in the generated broker config include:
 
 ```yaml
 host_username: <remote-user-you-want-to-use-for-remote-exec>
 host_password: "<password>"
-# IMPORTATNT: keep the following setting only if you want to use key-based
-# authentication, comment/remove it otherwise
+# Keep only if you use key-based authentication
 host_ssh_key_filename: "</path/to/the/ssh-key>"
 ```
 
-### Configuration
+### Edge case: your team already has shared broker config
 
-Robottelo uses [Dynaconf](https://dynaconf.com) configuration engine which is
-set to load configuration files from the `conf/` directory.
+If your group maintains a known-good broker config or inventory outside this
+checkout, do not feel forced to rebuild everything locally from scratch. Using
+existing shared config is often the fastest path to a working setup.
 
-Transform the template configuration files shipped with robottelo into an
-actual configuration files.
+## Create local Robottelo configuration
+
+Robottelo loads base configuration from the `conf/` directory and allows local
+overrides through `settings.local.yaml`.
+
+Create the config files from the templates:
 
 ```sh
 for conffile in conf/*.yaml.template; do
   cp -- "$conffile" "${conffile%.yaml.template}.yaml"
-done;
-```
-
-You can either modify config files in `conf/` or create `settings.local.yaml`
-file in the root of the repository to override the settings from `conf/`.
-
-```sh
+done
 cp settings.sample.yaml settings.local.yaml
 ```
 
-To test the initial setup of robottelo, it is recommended to run a test.
-Robottelo spins Satellite instances dynamically, to suppress this behavior, a
-hostname of an existing Satellite/Foreman instance needs to be specified. To do
-that put the following into your `settings.local.yaml` or similarly edit
-`conf/server.yaml`.
+At minimum, point Robottelo at an existing Satellite or Foreman instance:
 
 ```yaml
 dynaconf_merge: true
 server:
-  hostnames: ['the.fqdn.of.your.satellite.acme.com']
-  ssh_username: <remote-user-name>
-  ssh_password: <remote-user-password>
+  hostname: sat.example.com
+  ssh_username: root
+  ssh_password: your_password
 ```
 
-#### Additional configuration
+### `hostname` vs `hostnames`
 
-Please keep in mind that the above setup is a minimal one. If you or your
-organization has an existing robottelo configuration stored elsewhere, it might
-be desired to not copy the template configuration files, but copy the existing
-one into `conf/`. Depending on what is desired, configuration can be also
-symbolically linked to robottelo's `conf/` directory and these settings can be
-overridden by `settings.local.yaml`.
+You will see both styles in older examples and existing setups.
 
-### Advanced setup - Git Worktrees for Multiple Satellite Versions
+- use `hostname` when you are targeting one default system
+- use `hostnames` when you maintain a pool of systems for xdist or balancing
 
-For testing against multiple Satellite versions (6.15.z, 6.16.z, etc.), git worktrees provide an elegant solution to maintain separate environments without complex configuration management.
+Example:
 
-#### Why Git Worktrees?
+```yaml
+dynaconf_merge: true
+server:
+  hostnames: ['sat615-1.example.com', 'sat615-2.example.com']
+  ssh_username: root
+  ssh_password: your_password
+```
 
-- **Environment isolation**: Each satellite version gets its own dedicated workspace
-- **Clean configuration**: Separate `settings.local.yaml` per environment eliminates configuration conflicts
-- **Simple switching**: No need for version-based hostname switching logic in robottelo
-- **Proven workflow**: Uses standard git functionality without framework complexity
+### Local overrides vs environment variables
 
-#### Setting Up Git Worktrees
+The sample settings file explicitly notes that environment variables are often
+preferred for overrides. If your environment already manages secrets and host
+selection externally, you may not need much in `settings.local.yaml`.
 
-1. **Create worktrees for each satellite version you need to test:**
+### Edge case: existing organization config
 
-   ```sh
-   # From your main robottelo directory
-   git worktree add ../robottelo-6.15 6.15.z
-   git worktree add ../robottelo-6.16 6.16.z
-   ```
+If your team already has a mature Robottelo config tree, it may be better to:
 
-2. **Set up dedicated virtual environments for each worktree:**
+- copy that config into `conf/`
+- symlink known-good config into place
+- keep only personal overrides in `settings.local.yaml`
 
-   ```sh
-   # Create separate virtual environments
-   mkvirtualenv robottelo-6.15
-   mkvirtualenv robottelo-6.16
-   ```
+That usually scales better than manually recreating a large config surface.
 
-3. **Configure each worktree with its own settings:**
+## First-run recommendations
 
-   ```sh
-   # In robottelo-6.15 directory
-   cd ../robottelo-6.15
-   workon robottelo-6.15
-   uv pip install -r requirements.txt -r requirements-optional.txt
+Before trying a heavy functional run, validate the local environment in smaller
+steps.
 
-   # Create environment-specific configuration
-   cp settings.sample.yaml settings.local.yaml
-   # Edit settings.local.yaml with 6.15-specific satellite hostnames
-   ```
-
-4. **Example `settings.local.yaml` for each environment:**
-
-   ```yaml
-   # robottelo-6.15/settings.local.yaml
-   dynaconf_merge: true
-   server:
-     hostnames: ['sat615-1.example.com', 'sat615-2.example.com']
-     ssh_username: root
-     ssh_password: your_password
-
-   # robottelo-6.16/settings.local.yaml
-   dynaconf_merge: true
-   server:
-     hostnames: ['sat616-1.example.com', 'sat616-2.example.com']
-     ssh_username: root
-     ssh_password: your_password
-   ```
-
-#### Daily Workflow
-
-Switch between environments easily:
+### Basic contributor checks
 
 ```sh
-# Test against Satellite 6.15
-cd ~/robottelo-6.15
-workon robottelo-6.15
-pytest tests/foreman/api/test_ping.py
-
-# Test against Satellite 6.16
-cd ~/robottelo-6.16
-workon robottelo-6.16
-pytest tests/foreman/api/test_ping.py
+ruff check .
+ruff format .
+make test-robottelo
+make test-docstrings
 ```
 
-#### Managing Worktrees
+### Documentation
 
 ```sh
-# List all worktrees
-git worktree list
-
-# Remove a worktree when no longer needed
-git worktree remove ../robottelo-6.15
-git branch -d 6.15.z  # if you want to delete the branch too
-
-# Update worktrees with latest changes
-cd ../robottelo-6.16
-git pull origin 6.16.z
+make docs
 ```
 
-### Run tests
+### Functional test entry points
 
-Run one of our simplest tests - the test to test `hammer ping`.
-
-```text
-pytest tests/foreman/api/test_ping.py
+```sh
+make test-foreman-api
+make test-foreman-cli
+make test-foreman-ui
+make test-foreman-sys
+make test-foreman-upgrade
 ```
 
-The test should pass without errors.
+The `Makefile` is the best source for the current supported commands and common
+targets.
 
 ## UI testing setup
 
-This section describes how to set up robottelo for UI testing.
+UI tests in `tests/foreman/ui/` rely on Airgun/Selenium-style browser
+automation. In practice, these tests tend to be more environment-sensitive than
+API or CLI tests.
 
-There are multiple ways to run UI tests - different browsers and webdrivers. The default browser used by robottelo is `chrome` and the [webdriver_kaifuku](https://github.com/RedHatQE/webdriver_kaifuku) driver.
-This guide walks you through the setup using the default settings. They contain a minimal setting that should quickly get you started with UI testing.
+Good defaults:
 
-A prerequisite is having a Selenium Grid running. You can spin it up in a container if you do not have one.
+- start with API or framework tests if you are validating a fresh setup
+- run UI tests only after the base environment, broker config, and Satellite
+  access are already working
+- expect browser or display-related issues to be separate from Python
+  dependency issues
 
-```text
-podman run -d -p 4444:4444 -p 5900:5900 --shm-size="2g" -e SE_VNC_NO_PASSWORD=1 docker.io/selenium/standalone-chrome:latest
-```
+If you are working on UI-specific code paths regularly, keep a stable local UI
+environment instead of treating every run as an ad hoc experiment.
 
-If you do not have Grid running on `localhost` on port `4444`, change the `ui.grid_url` setting. You could use the `settings.local.yaml` for that.
+## Developer tooling
 
-```yaml
-# settings.local.yaml
----
-ui:
-  grid_url: http://<fqdn-of-your-grid>:<grid-hub-listen-port>
-```
+`requirements-optional.txt` includes:
 
-Try to run a UI test
+- `pre-commit` for local hooks
+- `pytest-cov` for framework coverage
+- `sphinx` for docs generation
+- `manage` for the interactive helper shell
 
-```sh
-pytest tests/foreman/ui/test_operatingsystem.py::test_positive_verify_os_name
-```
-
-While the test is running, you should see an active session on your [Selenium Grid](http://localhost:4444/ui/#/sessions) in the _Sessions_ section.
-
-### Advanced setup - airgun development
-
-make robottelo env
+Install pre-commit hooks if you use them:
 
 ```sh
-git clone --origin upstream git@github.com:SatelliteQE/airgun.git
+pre-commit install
 ```
 
-In robottelo venv, remove the existing installation of airgun.
+## Working with multiple Satellite branches
+
+If you regularly test multiple Satellite versions, using separate git worktrees
+is usually easier than constantly switching local settings in one checkout.
+
+### Why worktrees help
+
+- each Satellite branch gets its own working tree
+- each worktree can keep its own `settings.local.yaml`
+- each worktree can use a dedicated virtual environment
+- switching branches does not keep stomping on local config
+
+Example:
 
 ```sh
-uv pip uninstall airgun
+git worktree add ../robottelo-6.15 6.15.z
+git worktree add ../robottelo-6.16 6.16.z
 ```
 
-And install airgun in the [development mode](https://setuptools.pypa.io/en/latest/userguide/development_mode.html) - `-e, --editable`, passing the path to the airgun directory as an argument.
+Then, per worktree:
 
 ```sh
-uv pip install --editable ~/airgun
+cd ../robottelo-6.15
+python3.12 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt -r requirements-optional.txt
+cp settings.sample.yaml settings.local.yaml
 ```
 
-> [!WARNING]
-> Keep in mind that every time you run `pip install -r requirements.txt`, airgun is updated to the latest version, overriding the editable install.
+## FAQ
 
-Let's do a simple patch in airgun, add `sleep` to give us more time to investigate what is on the Operating Systems page.
+### Do I need a full Satellite lab just to contribute?
 
-```patch
-diff --git a/airgun/entities/os.py b/airgun/entities/os.py
-index 827c46a..2752044 100644
---- a/airgun/entities/os.py
-+++ b/airgun/entities/os.py
-@@ -33,6 +33,8 @@ class OperatingSystemEntity(BaseEntity):
-     def search(self, value):
-         """Search for operating system entity"""
-         view = self.navigate_to(self, 'All')
-+        import time
-+        time.sleep(200)
-         return view.search(value)
+No. For framework work, docs, and many cleanup tasks, you can get useful work
+done with the local Python environment plus `make test-robottelo`. For broader
+functional testing, you will usually need real infrastructure access.
 
-     def read(self, entity_name, widget_names=None):
-```
+### Should I edit files under `conf/` or use `settings.local.yaml`?
 
-Apply the patch:
+Prefer `settings.local.yaml` for personal overrides. Edit `conf/` when you are
+intentionally maintaining shared defaults or copying in a known-good config set.
 
-```sh
-git apply /tmp/the.patch
-```
+### I only want to run one kind of test. What should I set up first?
 
-From robottelo directory, run the test:
+- framework work: install dependencies and run `make test-robottelo`
+- API/CLI work: add working server and SSH config
+- UI work: do the above first, then validate your browser/display setup
 
-```sh
-pytest tests/foreman/ui/test_operatingsystem.py::test_positive_verify_os_name
-```
+### Broker initialization commands vary on my machine. Which one is correct?
 
-## Developer Setup
-
-This section guides you through setting up your development environment for robottelo.
-
-### Install Pre-Commit Hooks
-
-Pre-commit hooks help ensure code quality and consistency before code is committed by automatically running checks such as formatting, linting, and security checks.
-
-#### Steps to Set Up Pre-Commit Hooks
-
-1. **Install Pre-Commit**
-
-   Activate your virtual environment and run:
-
-   ```sh
-   uv tool install pre-commit
-   ```
-
-2. **Install Pre-Commit Hooks**
-   Run the following command to install the hooks defined in the .pre-commit-config.yaml file:
-
-   ```sh
-   pre-commit install --install-hooks
-   ```
-
-3. **Run Pre-Commit Manually**
-   To check all files manually, run:
-
-   ```sh
-   pre-commit run --all-files
-   ```
-
-### Code Linting with Ruff
-
-Ruff is a fast and efficient Python linter that checks your code for style violations and other issues, ensuring consistency across the project. It’s installed automatically when you install the optional dependencies. You can also install it by running the following command.
-
-```sh
-uv tool install ruff
-```
-
-> [!TIP]
-> In most cases, you won't need to run Ruff manually because it's integrated into the pre-commit hooks. Ruff will automatically apply linting and formatting whenever you commit changes.
-
-#### Using Ruff
-
-Once installed, you can manually run Ruff on your code to check for issues.
-
-To lint a specific file or directory, use:
-
-```sh
-ruff <file_or_directory>
-```
-
-For example:
-
-```sh
-ruff tests/
-```
-
-This will lint all Python files in the tests/ directory.
-
-**Auto-Fixing with Ruff**
-
-Ruff has an auto-fix feature that can automatically correct some common issues. To run Ruff in auto-fix mode, use:
-
-```sh
-ruff --fix <file_or_directory>
-```
-
-For example, to auto-fix all issues in the current directory:
-
-```sh
-ruff --fix .
-```
-
-**Unsafe Fixes**
-
-In rare cases, you may need to apply more aggressive fixes that could potentially change the behavior of your code. To do this, you can run Ruff with the `--unsafe-fixes` option:
-
-```sh
-ruff check --fix --unsafe-fixes <file_or_directory>
-```
-
-> [!WARNING]
-> Use this option cautiously, as it can apply changes that might impact the functionality of your code.
-
-**Pre-Commit Hooks**
-
-Ruff is integrated with the pre-commit hooks in this project, so most of the time, simply running `git commit` will automatically apply Ruff linting and formatting. The pre-commit hook will handle both safe linting and formatting, keeping your codebase clean and consistent.
-
-In most cases, you’ll be fine relying on pre-commit to handle Ruff, and there’s no need to run Ruff manually unless you want to apply unsafe fixes.
+Use the command supported by your installed broker version. The key requirement
+is simply that broker creates and exposes its config files so you can populate
+them.
