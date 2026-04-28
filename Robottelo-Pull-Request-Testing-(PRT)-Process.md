@@ -293,13 +293,13 @@ A: We use a support matrix to determine which RHEL versions are used to install 
 
 #### Satellite RHEL Version Selection Table for PRT Jobs
 
-| **Satellite Version/Branch** | **Supported RHEL Versions** | **Default RHEL Version for PRT Jobs** |
-|------------------------------|-----------------------------|---------------------------------------|
-| 6.13                         | rhel8                       | rhel8                                 |
-| 6.14                         | rhel8                       | rhel8                                 |
-| 6.15                         | rhel8                       | rhel8                                 |
-| 6.16                         | rhel8, rhel9                | rhel9                                 |
-| stream                       | rhel9                       | rhel9                                 |
+| Satellite Version/Branch | Supported RHEL Versions | Default RHEL Version for PRT |
+|--------------------------|-------------------------|------------------------------|
+| 6.16                     | rhel8, rhel9            | rhel9                        |
+| 6.17                     | rhel9                   | rhel9                        |
+| 6.18                     | rhel9                   | rhel9                        |
+| 6.19                     | rhel9                   | rhel9                        |
+| stream                   | rhel9                   | rhel9                        |
 
 
 Feel free to modify these FAQ entries to fit your project's specific context and add any additional questions that you think would be relevant to your users.
