@@ -17,13 +17,30 @@ Code reviews and reviewers are critical for maintaining code quality. They invol
 
 ## CodeOwners File
 
-The codeowners file in the root directory of robottelo lists the ownership of test modules for each Team in Satellite QE. When any Pull Request touches the test module for a team, all the team members in that team will be invited for the review automatically. Any Team members review and approval would be considered as one of two ACKs needed for PR merge.
+The CODEOWNERS file in the root directory of robottelo lists the ownership of test modules and framework paths for each Team and reviewer tier in Satellite QE. When any Pull Request touches a path covered by CODEOWNERS, the relevant owners are automatically requested for review.
+
+### Path-to-tier summary
+
+| Path | Required reviewer tier |
+| --- | --- |
+| `tests/foreman/**` (team-owned modules) | Team Reviewer |
+| `pytest_fixtures/component/` | Tier 1 |
+| `pytest_fixtures/core/` | Tier 2 |
+| `pytest_plugins/` | Tier 2 |
+| `robottelo/` | Tier 2 |
+| `conf/` | Tier 2 |
+| `.github/` | Tier 2 |
+| Everything else (`/`) | Tier 2 |
+
+A Team Reviewer's ACK satisfies the Team Reviewer requirement. Any ACK from a Tier 1 Reviewer also satisfies the Tier 1 requirement, and so on up the chain.
 
 ## Code Change Types
 
-* **Component Changes** - The code changes in the tests directory where all component test modules are located.
+* **Component Test Changes** - Code changes in the `tests/` directory where all component test modules are located.
 
-* **Frameowrk Changes** - The code changes in entire robottelo framework other than tests directory.
+* **Component Fixture Changes** - Code changes in `pytest_fixtures/component/`. These are owned by Tier 1 reviewers, not Tier 2.
+
+* **Framework Changes** - Code changes in `pytest_fixtures/core/`, `pytest_plugins/`, `robottelo/`, `conf/`, `.github/`, and similar paths outside the tests and component fixtures directories. These require Tier 2 review.
 
 
 # Automated Code Reviews
@@ -45,26 +62,32 @@ Robottelo contributors are expected to adhere to the rules for approving/merging
 
 ## Approval/Merge Rules based on scenarios
 
-**1. PR contains only component-specific changes:**
+**1. PR contains only component test changes (tests/ directory):**
 * Number of ACKS: 2
 * Reviewers: 
   * T1 Reviewer or Team Reviewer
 * Optional: T2 Reviewer
 
-**2. PR contains both component and framework changes:**
+**2. PR contains component fixture changes (pytest_fixtures/component/) with or without component test changes:**
+* Number of ACKS: 2
+* Reviewers:
+  * T1 Reviewer or Team Reviewer
+* Optional: T2 Reviewer
+
+**3. PR contains framework changes (core fixtures, plugins, robottelo/, conf/, etc.):**
+* Number of ACKS: 2
+* Reviewers:
+  * T2 Reviewer
+* Optional: T1 Reviewer and/or Team Reviewer
+
+**4. PR contains both component and framework changes:**
 * Number of ACKS: 2
 * Reviewers:
   * T1 Reviewer or Team Reviewer
   * T2 Reviewer
 * Optional: None
 
-**3. PR contains only framework changes:**
-* Number of ACKS: 2
-* Reviewers:
-  * T2 Reviewer
-* Optional: T1 Reviewer and/or Team Reviewer
-
-**4. Cherrypicked PR with PRT passing:**
+**5. Cherrypicked PR with PRT passing:**
 * Number of ACKS: 1
 * Reviewers: Based on the above scenarios
 

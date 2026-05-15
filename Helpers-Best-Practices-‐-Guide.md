@@ -50,15 +50,34 @@ In the `pytest_fixtures` Python package, we provide globally accessible fixtures
   - The session object provided here is the existing session object from the test case where the helper is being accessed.
   - One can use different session object when session is created for different user parameters if needed.
 
-- `*_mixins.py`
-  - Classes in mixin modules are inherited by the `Satellite`, `Capsule`, and `Host` classes in the `robottelo/hosts.py` module. Refer to the `hosts.py` module section for more details on that class.
-  - Mixin classes in these mixin modules and their methods extend functionalities for the host classes in `robottelo/hosts.py` mentioned on above line.
+- `capsule_mixins.py`, `contenthost_mixins.py`, `satellite_mixins.py`
+  - Classes in these mixin modules are inherited by the `Satellite`, `Capsule`, and `ContentHost` classes in the `robottelo/hosts.py` module. Refer to the `hosts.py` module section for more details on those classes.
+  - Mixin classes in these modules and their methods extend functionalities for the host classes in `robottelo/hosts.py`.
   - Unlike methods in `robottelo/hosts.py`, these methods do not pertain to the hosts themselves but perform operations on those hosts and integration between host components.
 
+- `repository_mixins.py`
+  - This module is **different** from the other `*_mixins.py` files — it is **not** inherited by any host class.
+  - It provides `BaseRepository` and related repository classes used internally by `api_factory.py` and `cli_factory.py` via the `initiate_repo_helpers()` function.
+  - Repository helpers accessed through `sat_obj.api_factory` or `sat_obj.cli_factory` are backed by classes defined here.
+  - Do not add repository helpers directly to this module unless they extend the base repository class pattern; prefer `api_factory.py` for new cross-interface helpers.
+
 #### utils
-  - Helpers/Utilities which are not directly related to any host object (that does not need operations on hosts) should be added to utils package.
-  - We have special utility modules for a specific subject. One can add utility helpers in those modules if the helper relates to any of the utlity modules or create new module for new specific subject.
-  - If the helper does not fit into any of the existing utils modules or subject of helper(s) is not big enough to create new , then add in `robottelo/utils/__init__.py` as a standalone helper.
+  - Helpers/Utilities which are not directly related to any host object (that does not need operations on hosts) should be added to the utils package.
+  - Current utility modules and their subjects:
+    - `datafactory.py` — random test data generation (strings, emails, etc.)
+    - `decorators/` — custom decorators for tests and helpers
+    - `installer.py` — Satellite/Foreman installation helper logic
+    - `io/` — general I/O utilities
+    - `issue_handlers/` — Jira issue status checking (used by `skip_if_open`)
+    - `ohsnap.py` — OHSNAP API access for repository and version data
+    - `report_portal/` — Report Portal integration helpers
+    - `shared_resource.py` — multi-process xDist coordination for upgrade tests
+    - `ssh.py` — low-level SSH utility helpers
+    - `url.py` — URL construction and manipulation helpers
+    - `vault.py` — Vault secret management integration
+    - `virtwho.py` — virt-who testing helpers
+  - Add a new helper to the most appropriate existing module. If the helper's subject does not fit any existing module and the subject is large enough to warrant its own module, create a new one.
+  - If the helper does not fit into any existing module and the subject is not large enough to justify a new module, add it to `robottelo/utils/__init__.py` as a standalone helper.
 
 #### hosts.py
 The `hosts.py` module primarily contains three main classes that represent RedHat Satellite's hosts. Each higher ordered class here inherits the behavior of the previous host class.:
@@ -126,7 +145,7 @@ _**Question. When should I prefer helper function as a host object method over u
 
 _**Question. What helper functions goes into `robottelo/utils/__init__.py` module?**_
 
-  _Answer:_ If the helper does not fit into any of the existing utils modules or subject of helper(s) is not big enough to create new , then add in `robottelo/utils/__init__.py` as a standalone helper.
+  _Answer:_ If the helper does not fit into any of the existing utils modules and the subject is not large enough to justify a new module, add it to `robottelo/utils/__init__.py` as a standalone helper.
 
 _**Question. I have a helper function that applies to all Satellite, Capsule, ContentHost classes. Which class should I choose to add it?**_
 
