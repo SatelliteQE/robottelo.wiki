@@ -229,7 +229,7 @@ Katello:
 
 ### Example 11: Running Tests with ipv6 environment
 
-To initiate automated testing for this pull request on an ipv6 environment. 
+To initiate automated testing for any pull request on an ipv6 environment. 
 
 ```yaml
 trigger: test-robottelo
@@ -238,7 +238,7 @@ network_type: ipv6
 ```
 
 ### Example 12: Running Tests in containerized environment.
-To initiate automated testing for this pull request on an ipv6 environment. 
+To initiate automated testing for any pull request on a containerized environment. 
 
 ```yaml
 trigger: test-robottelo
@@ -249,7 +249,7 @@ deployment_type: container
 
 ### Note:
 * Upstream PRT can only run against the master branch
-* You may only specify repositories that have packit builds. If you are unsure look at the PR you want to build with and look for a CI check that says `rpm-build:rhel-8-x86_64`.
+* You may only specify repositories that have packit builds. If you are unsure look at the PR you want to build with and look for a CI check that says `rpm-build:rhel-9-x86_64`.
 * You can only specify one PR number per repo. If you need multiple PRs from the same repo, ask the author to create a PR with the other PRs rebased onto it.
 * You can specify as many repositories per organization as you want, however we only support `theforeman` and `Katello` organizations right now.
 
